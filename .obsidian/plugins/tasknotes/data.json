@@ -133,6 +133,7 @@
   "inlineTaskConvertFolder": "{{currentNotePath}}",
   "suggestionDebounceMs": 0,
   "fieldMapping": {
+    "id": "id",
     "title": "title",
     "status": "status",
     "priority": "priority",
@@ -494,5 +495,13 @@
     "timeblockEventTitleTemplate": "{{title}}"
   },
   "enableDebugLogging": false,
-  "starterNoteCreated": true
+  "starterNoteCreated": true,
+  "pomodoroState": {
+    "isRunning": false,
+    "timeRemaining": 1500
+  },
+  "lastPomodoroDate": "2026-11-29",
+  "vaultTimeZone": "",
+  "wrapTaskCardProperties": true,
+  "wrapInlineTaskProperties": false
 }

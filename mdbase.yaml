@@ -13,6 +13,7 @@ settings:
   id_field: id
   exclude:
     - _mdbase/types
+  timezone: America/La_Paz
 x-obsidian:
   bases:
     include:

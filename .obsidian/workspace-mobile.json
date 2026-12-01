@@ -1,51 +1,61 @@
 {
   "main": {
-    "id": "9599d914603413ec",
+    "id": "9ec34596ffb02898",
     "type": "split",
     "children": [
       {
-        "id": "363070d57d63ac0f",
+        "id": "22ac9b6859786cdf",
         "type": "tabs",
         "children": [
           {
-            "id": "8d6683cb8958dfb9",
+            "id": "a2e365b31cfece91",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "bases",
               "state": {
-                "file": "TSO/Introduccion a los sistemas operativos.md",
-                "mode": "source",
-                "source": false
+                "file": "TaskNotes/Views/agenda-default.base",
+                "viewName": "Agenda"
               },
-              "icon": "lucide-file",
-              "title": "Introduccion a los sistemas operativos"
+              "icon": "tasknotes-simple",
+              "title": "agenda-default"
             }
           },
           {
-            "id": "ab6a8032d44b9494",
+            "id": "dd185825aea843b2",
+            "type": "leaf",
+            "state": {
+              "type": "tasknotes-release-notes",
+              "state": {},
+              "icon": "lucide-ghost",
+              "title": "tasknotes-release-notes"
+            }
+          },
+          {
+            "id": "71ccdef22bfa7f3d",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "TSO/Bloqueos Irreversibles.md",
+                "file": "TSO/Sistema de Archivos.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Bloqueos Irreversibles"
+              "title": "Sistema de Archivos"
             }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
   },
   "left": {
-    "id": "ee8238d4c1c9e709",
+    "id": "368e1dbd9d43cbd3",
     "type": "mobile-drawer",
     "children": [
       {
-        "id": "1db825c105823a0f",
+        "id": "6c6168044c9668e9",
         "type": "leaf",
         "state": {
           "type": "file-explorer",
@@ -60,7 +70,7 @@
         }
       },
       {
-        "id": "9a4ba44609d23cae",
+        "id": "fc787d234b60243f",
         "type": "leaf",
         "state": {
           "type": "search",
@@ -77,7 +87,7 @@
         }
       },
       {
-        "id": "6d2025a30708e165",
+        "id": "fb85f2f1a6019776",
         "type": "leaf",
         "state": {
           "type": "tag",
@@ -92,7 +102,7 @@
         }
       },
       {
-        "id": "ab57a286f6e7acd1",
+        "id": "f4929c81663d7a63",
         "type": "leaf",
         "state": {
           "type": "all-properties",
@@ -106,11 +116,14 @@
         }
       },
       {
-        "id": "15ebd4f7e1264172",
+        "id": "e9efb6852ce0e3cc",
         "type": "leaf",
         "state": {
           "type": "bookmarks",
-          "state": {},
+          "state": {
+            "showSearch": false,
+            "searchQuery": ""
+          },
           "icon": "lucide-bookmark",
           "title": "Bookmarks"
         }
@@ -119,16 +132,16 @@
     "currentTab": 0
   },
   "right": {
-    "id": "379b42b3b4baeed2",
+    "id": "1991685662cbce72",
     "type": "mobile-drawer",
     "children": [
       {
-        "id": "a976e83902bd0f67",
+        "id": "7725cd7ba57d809b",
         "type": "leaf",
         "state": {
           "type": "backlink",
           "state": {
-            "file": "TSO/Introduccion a los sistemas operativos.md",
+            "file": "TSO/Sistema de Archivos.md",
             "collapseAll": false,
             "extraContext": false,
             "sortOrder": "alphabetical",
@@ -142,12 +155,11 @@
         }
       },
       {
-        "id": "82e2aa42e4508163",
+        "id": "87fcc71415ccdc3a",
         "type": "leaf",
         "state": {
           "type": "outgoing-link",
           "state": {
-            "file": "TSO/Gestión de Memoria.md",
             "linksCollapsed": false,
             "unlinkedCollapsed": true
           },
@@ -156,12 +168,11 @@
         }
       },
       {
-        "id": "7148146dc3612372",
+        "id": "0bdbd89e2704a240",
         "type": "leaf",
         "state": {
           "type": "outline",
           "state": {
-            "file": "TSO/Gestión de Memoria.md",
             "followCursor": false,
             "showSearch": false,
             "searchQuery": ""
@@ -169,51 +180,86 @@
           "icon": "lucide-list",
           "title": "Outline"
         }
+      },
+      {
+        "id": "9218d6fcf1e0f019",
+        "type": "leaf",
+        "state": {
+          "type": "calendar",
+          "state": {},
+          "icon": "calendar-with-checkmark",
+          "title": "Calendar"
+        }
       }
     ],
     "currentTab": 0
   },
   "left-ribbon": {
     "hiddenItems": {
-      "obsidian-git:Open Git source control": false,
+      "tasknotes:Open mini calendar view": false,
+      "tasknotes:Open calendar view": false,
+      "tasknotes:Open tasks view": false,
+      "tasknotes:Open agenda view": false,
+      "tasknotes:Open Kanban board": false,
+      "tasknotes:Open Pomodoro timer": false,
+      "tasknotes:Create new task": false,
       "switcher:Open quick switcher": false,
       "graph:Open graph view": false,
       "canvas:Create new canvas": false,
       "daily-notes:Open today's daily note": false,
       "templates:Insert template": false,
       "command-palette:Open command palette": false,
-      "bases:Create new base": false
+      "bases:Create new base": false,
+      "obsidian-git:Open Git source control": false
     }
   },
-  "active": "8d6683cb8958dfb9",
+  "active": "71ccdef22bfa7f3d",
   "lastOpenFiles": [
+    "TaskNotes/Views/agenda-default.base",
+    "TaskNotes/Views/calendar-default.base",
+    "mdbase.yaml",
+    "mdbase.yaml.tasknotes-stage-1795966350024-15-2ns46sbilmi-gsdp77zaueu",
+    "TaskNotes/Tasks/Realizar Hito 4 - TBD.md",
+    "TaskNotes/Tasks/Trabajo grupal - TSO.md",
+    "TaskNotes/Tasks/Habilidades que considero imporatantes.md",
+    "TaskNotes/Tasks/Aprendizaje de habilidades laborales(desde m11y26).md",
+    "Screenshot_20261119_172336.png",
+    "Screenshot_20261119_172310.png",
+    "TSO/imagenes/Pasted image 20260726182331.png",
+    "TSO/imagenes/Pasted image 20260721181242.png",
+    "TSO/imagenes/Pasted image 20260721133756.png",
+    "TSO/imagenes/Pasted image 20260721133747.png",
+    "TSO/imagenes/Pasted image 20260720222723.png",
+    "TSO/imagenes/Pasted image 20260720222650.png",
+    "TSO/imagenes/Pasted image 20260717123201.png",
+    "TSO/imagenes/Pasted image 20260716112326.png",
+    "TSO/Sistema de Archivos.md",
+    "TSO/imagenes",
+    "Job/Observacion de habilidades y tecnologias requeridas.md",
+    "_mdbase/schemas/tasknotes.settings/1.0.0.schema.json",
+    "_mdbase/schemas/mdbase.app-settings/1.0.0.schema.json",
+    "_mdbase/contracts/tasknotes.task/0.3.0-rc.6.md",
+    "_mdbase/contracts/tasknotes.settings/1.1.0.md",
+    "_mdbase/contracts/tasknotes.settings/1.0.0.md",
+    "_mdbase/contracts/mdbase.app-settings/2.0.0.md",
+    "_mdbase/contracts/mdbase.app-settings/1.0.0.md",
+    "_mdbase/types/tasknotes-settings.md",
+    "_mdbase/types/task.md",
+    "_mdbase/settings/dev.tasknotes.md",
+    "TaskNotes/Views/tasks-default.base",
+    "TaskNotes/Views/relationships.base",
+    "TaskNotes/Views/pomodoro-stats.base",
+    "TaskNotes/Views/mini-calendar-default.base",
+    "TaskNotes/Tasks/Terminar el primer curso de AWS Skill Builder.md",
+    "TaskNotes/Tasks/Hablar sobre la problematica del CBA.md",
+    "TaskNotes/Tasks/Estudio AWS AI Practitioner.md",
+    "TaskNotes/Tasks/Estudiar Calculo 2.md",
+    "TaskNotes/Tasks/Arreglar wifi.md",
+    "_mdbase/README.md",
     "TSO/Parte práctica.md",
     "TSO/Introduccion a los sistemas operativos.md",
-    "Sistemas de informacion 2/Flexibilidad con Scrum-Juan Palacio.md",
-    "Sistemas de informacion 2/Clases-SegundaParte_Ing.Carla.md",
-    "Sistemas de informacion 2/Clases.md",
-    "2026-11-10.md",
     "TSO/Gestión de Memoria.md",
-    "TSO/Bloqueos Irreversibles.md",
-    "TSO/Comunicacion y Sincronizacion de procesos.md",
     "TSO/Gestion de procesos.md",
-    "Untitled.md",
-    "/TSO/Gestión de Memoria.md",
-    "/TSO",
-    "Books/Thinkink Fast and Slow-Apuntes.md",
-    "Welcome.md",
-    "Pasted image 20260726182331.png",
-    "Pasted image 20260721181242.png",
-    "Pasted image 20260721133756.png",
-    "Pasted image 20260721133747.png",
-    "Pasted image 20260720222723.png",
-    "Pasted image 20260720222650.png",
-    "Pasted image 20260717123201.png",
-    "Pasted image 20260716112326.png",
-    "Pasted image 20260716093015.png",
-    "Pasted image 20260715133428.png",
-    "TSO",
-    "Sistemas de informacion 2",
-    "Books"
+    "TSO/Comunicacion y Sincronizacion de procesos.md"
   ]
 }

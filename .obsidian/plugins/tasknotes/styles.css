@@ -50,6 +50,7 @@
     --tn-radius-full: 999px;
     --tn-menu-radius: var(--menu-radius, var(--tn-radius-lg));
     --tn-menu-shadow: var(--shadow-s);
+    --tn-sheet-shadow: var(--tn-menu-shadow), 0 0 0 100vmax var(--background-modifier-cover);
     --tn-menu-padding: var(--size-2-3, var(--tn-space-1));
     --tn-picker-width: 320px;
 
@@ -73,7 +74,9 @@
     --tn-modal-composer-width: 720px;
     --tn-modal-compact-width: 600px;
     --tn-modal-split-width: 960px;
-    --tn-modal-split-height: 540px;
+    /* The two-pane modal keeps one height, so More fields never moves it. It takes the window's
+       available height (the modal's max-height) up to this size, so fields and details need less scrolling. */
+    --tn-modal-split-height: 900px;
     --tn-modal-details-min-width: 320px;
     --tn-modal-details-min-height: 96px;
     --tn-modal-editor-size: calc(var(--font-text-size) - 1px);
@@ -131,6 +134,7 @@
     --tn-warning-text: color-mix(in srgb, var(--tn-warning) 60%, var(--tn-text-normal));
     --tn-success: var(--color-green, var(--text-success));
     --tn-info: var(--color-blue, var(--text-accent));
+    --tn-info-text: color-mix(in srgb, var(--tn-info) 75%, var(--tn-text-normal));
 
     --tn-color-success: var(--tn-success);
     --tn-color-warning: var(--tn-warning);
@@ -463,13 +467,13 @@ body.is-mobile .tasknotes-plugin {
     outline-offset: 2px;
 }
 
-.tasknotes-plugin .tn-chip--property .icon {
+.tasknotes-plugin .tn-chip--property .tn-task-modal__action-glyph {
     flex: 0 0 auto;
     width: var(--tn-icon-md);
     height: var(--tn-icon-md);
 }
 
-.tasknotes-plugin .tn-chip--property .icon svg {
+.tasknotes-plugin .tn-chip--property .tn-task-modal__action-glyph svg {
     width: var(--tn-icon-md);
     height: var(--tn-icon-md);
 }
@@ -820,6 +824,45 @@ body.is-mobile .tasknotes-plugin.tn-modal .tn-key-hint {
     }
 }
 
+/* Mobile bottom sheet: pinned above the on-screen keyboard, list scrolls. */
+.tn-popover.tn-popover--sheet {
+    --tn-sheet-bottom: max(var(--keyboard-height, 0px), var(--tn-sheet-covered, 0px));
+    position: absolute;
+    top: auto;
+    right: 0;
+    bottom: var(--tn-sheet-bottom);
+    left: 0;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    max-height: min(
+        calc(var(--tn-sheet-viewport-height, 100vh) * 0.8),
+        calc(var(--tn-sheet-viewport-height, 100vh) - var(--tn-sheet-bottom) - env(safe-area-inset-top, 0px) - var(--tn-space-8))
+    );
+    padding-bottom: max(0px, env(safe-area-inset-bottom, 0px) - var(--tn-sheet-bottom));
+    border-width: 1px 0 0;
+    border-radius: var(--tn-radius-lg) var(--tn-radius-lg) var(--tn-radius-none) var(--tn-radius-none);
+    box-shadow: var(--tn-sheet-shadow);
+    animation-name: tn-sheet-in;
+}
+
+body.is-mobile.mod-toolbar-open .tn-popover.tn-popover--sheet {
+    --tn-sheet-bottom: max(calc(var(--keyboard-height, 0px) + var(--mobile-toolbar-height, 0px)), var(--tn-sheet-covered, 0px));
+}
+
+.tn-popover--sheet:focus,
+.tn-popover--sheet:focus-visible {
+    outline: none;
+}
+
+.tn-popover--sheet[data-input-mode="pointer"] .tn-picker__row.is-active:not(:active) {
+    background: transparent;
+}
+
+@keyframes tn-sheet-in {
+    from { transform: translateY(100%); }
+}
+
 /* List picker */
 .tn-search-active .bases-toolbar-search { display: none; }
 
@@ -1086,6 +1129,10 @@ body.is-mobile .tasknotes-plugin .tn-chip--property {
     color: var(--tn-text-muted);
     font-size: var(--tn-type-sm);
     text-align: center;
+}
+
+.tasknotes-plugin .tn-empty--compact {
+    padding: var(--tn-space-3) var(--tn-space-4);
 }
 
 .tasknotes-plugin .tn-select {
@@ -1680,6 +1727,35 @@ body.is-mobile .tasknotes-plugin :is(.tn-segmented__item, .tn-toast__action) {
 
 .tasknotes-plugin .task-card__metadata :is(.task-card__date-slot, .task-card__metadata-values, .task-card__metadata-overflow)[hidden] {
     display: none;
+}
+
+/* "Show all properties on task cards": nothing is hidden behind a count, so the properties wrap
+   onto further lines and a long value wraps within the card. These cards have no separator dots
+   (see task-card-layout.css); a wider gap spaces the items. */
+body .tasknotes-plugin .task-card .task-card__metadata.task-card__metadata--wrap {
+    --tn-meta-gap: var(--tn-space-3);
+    flex-wrap: wrap;
+    gap: 0 var(--tn-meta-gap);
+}
+
+body .tasknotes-plugin .task-card .task-card__metadata.task-card__metadata--wrap > .task-card__metadata-values {
+    flex-wrap: wrap;
+    row-gap: 0;
+    overflow: visible;
+    white-space: normal;
+}
+
+body .tasknotes-plugin .task-card .task-card__metadata.task-card__metadata--wrap .task-card__metadata-chips {
+    flex-wrap: wrap;
+    row-gap: 0;
+    max-width: 100%;
+}
+
+body .tasknotes-plugin .task-card .task-card__metadata.task-card__metadata--wrap :is(.task-card__metadata-values > *, .task-card__metadata-chips :is(.tag, .context-tag, .task-card__project-link)) {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .tasknotes-plugin .kanban-view__card-wrapper .task-card__metadata > .task-card__metadata-values {
@@ -2577,8 +2653,8 @@ body:not(.is-mobile) .tasknotes-plugin .task-card__metadata-date:hover {
     background: var(--tn-hover);
 }
 
-/* Overdue and due-today dates keep their colour on hover. */
-body:not(.is-mobile) .tasknotes-plugin .task-card__metadata-date:not(.task-card__metadata-date--overdue, .task-card__metadata-date--today.task-card__metadata-date--due):hover {
+/* Date warnings and past scheduled dates keep their colour on hover. */
+body:not(.is-mobile) .tasknotes-plugin .task-card__metadata-date:not(.task-card__metadata-date--overdue, .task-card__metadata-date--past, .task-card__metadata-date--today.task-card__metadata-date--due):hover {
     color: var(--tn-text-normal);
 }
 }
@@ -2596,8 +2672,13 @@ body:not(.is-mobile) .tasknotes-plugin .task-card__metadata-date:not(.task-card_
     color: var(--tn-danger-text);
 }
 
+.tasknotes-plugin .task-card__metadata-date--past {
+    color: var(--tn-info-text);
+}
+
 .tasknotes-plugin .task-card__metadata-date--today.task-card__metadata-date--due .task-card__date-icon,
-.tasknotes-plugin .task-card__metadata-date--overdue .task-card__date-icon {
+.tasknotes-plugin .task-card__metadata-date--overdue .task-card__date-icon,
+.tasknotes-plugin .task-card__metadata-date--past .task-card__date-icon {
     color: inherit;
 }
 
@@ -2795,6 +2876,31 @@ body:not(.is-mobile) .tasknotes-plugin .task-card:hover > .task-card__main-row .
 body:not(.is-mobile) .tasknotes-plugin .task-card__priority-dot--icon:hover svg {
     color: color-mix(in srgb, var(--current-priority-color, var(--priority-color, var(--tn-interactive-accent))) 80%, var(--tn-text-normal));
 }
+}
+
+/* Priority bar: in views that show priority, a task with a ranked priority gets a bar in the
+   priority's colour along the card's left edge, so priority reads at a glance and not only from
+   the small dot. The bar is drawn over the card's padding and does not move its content. */
+body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-tasknotesTaskList, .tasknotes-plugin .tn-calendar-list-card) .task-card.task-card--has-priority-bar:not(.task-card--layout-inline)::after {
+    content: "";
+    position: absolute;
+    top: var(--tn-space-1);
+    bottom: var(--tn-space-1);
+    left: var(--tn-priority-bar-offset, 0);
+    width: var(--tn-priority-bar-width, 3px);
+    border-radius: var(--tn-radius-full);
+    background-color: var(--current-priority-color, var(--priority-color, var(--tn-text-muted)));
+    pointer-events: none;
+}
+
+body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-tasknotesTaskList, .tasknotes-plugin .tn-calendar-list-card) .task-card.task-card--has-priority-bar.task-card--completed:not(.task-card--layout-inline)::after {
+    opacity: 0.6;
+}
+
+/* Agenda cards have no padding of their own, so the bar sits in the list entry's padding instead
+   of against the status icon. */
+.tasknotes-plugin .tn-calendar-list-card .task-card {
+    --tn-priority-bar-offset: calc(-1 * var(--tn-space-1) - 1px);
 }
 
 /* Use child combinator (>) to prevent subtasks from inheriting parent status styling */
@@ -3027,6 +3133,8 @@ body .tasknotes-plugin .task-card:not(.task-card--layout-inline) .task-card__dat
 
 body .tasknotes-plugin .task-card:not(.task-card--layout-inline) .task-card__metadata-date {
     flex-direction: row;
+    /* Keep the date icon beside its text; a long relative date wraps within the text instead. */
+    flex-wrap: nowrap;
     gap: var(--tn-space-1);
     padding: 0;
     max-width: 100%;
@@ -3040,23 +3148,23 @@ body .tasknotes-plugin .task-card:not(.task-card--layout-inline) .task-card__met
     font-size: inherit;
 }
 
-body .tasknotes-plugin .task-card:not(.task-card--layout-inline, .task-card--has-interactive-badges, .task-card--has-decorative-badges) .task-card__metadata {
+body .tasknotes-plugin .task-card:not(.task-card--layout-inline, .task-card--has-interactive-badges, .task-card--has-decorative-badges) > :where(.task-card__main-row) .task-card__metadata {
     grid-column: 2 / -1;
 }
 
-body .tasknotes-plugin .task-card.task-card--metadata-empty:not(.task-card--layout-inline) .task-card__main-row {
+body .tasknotes-plugin .task-card.task-card--metadata-empty:not(.task-card--layout-inline) > .task-card__main-row {
     grid-template-rows: var(--tn-task-control);
 }
 
-body .tasknotes-plugin .task-card.task-card--metadata-empty:not(.task-card--layout-inline) .task-card__title-text {
+body .tasknotes-plugin .task-card.task-card--metadata-empty:not(.task-card--layout-inline) > :where(.task-card__main-row) .task-card__title-text {
     grid-column: 2;
 }
 
-body .tasknotes-plugin .task-card.task-card--metadata-empty:not(.task-card--layout-inline) .task-card__badges {
+body .tasknotes-plugin .task-card.task-card--metadata-empty:not(.task-card--layout-inline) > :where(.task-card__main-row) .task-card__badges {
     grid-column: 3;
 }
 
-body .tasknotes-plugin .task-card.task-card--metadata-empty:not(.task-card--layout-inline) :is(.task-card__content, .task-card__title, .task-card__priority-dot, .task-card__badges, .task-card__context-menu, .task-card__drag-handle, .task-card__status-dot) {
+body .tasknotes-plugin .task-card.task-card--metadata-empty:not(.task-card--layout-inline) > :where(.task-card__main-row) :is(.task-card__content, .task-card__title, .task-card__priority-dot, .task-card__badges, .task-card__context-menu, .task-card__drag-handle, .task-card__status-dot) {
     grid-row: 1;
 }
 
@@ -3625,8 +3733,6 @@ body:not(.is-mobile) .tasknotes-plugin .tn-selection-indicator:hover {
 }
 .tasknotes-plugin.tasknotes-inline-widget,
 .tasknotes-plugin .task-inline-preview--reading-mode { font-family: inherit; font-size: inherit; vertical-align: baseline; }
-.tasknotes-plugin .task-card--layout-inline .task-card__metadata-date--overdue { color: var(--tn-danger-text); }
-.tasknotes-plugin .task-card--layout-inline .task-card__metadata-date--today.task-card__metadata-date--due { color: var(--tn-warning-text); }
 
 .tasknotes-plugin .task-card--layout-inline {
     display: inline-flex;
@@ -3729,6 +3835,10 @@ body:not(.is-mobile) .tasknotes-plugin .tn-selection-indicator:hover {
     white-space: nowrap;
 }
 
+.tasknotes-plugin .task-card--layout-inline .task-card__metadata-date--overdue { color: var(--tn-danger-text); }
+.tasknotes-plugin .task-card--layout-inline .task-card__metadata-date--past { color: var(--tn-info-text); }
+.tasknotes-plugin .task-card--layout-inline .task-card__metadata-date--today.task-card__metadata-date--due { color: var(--tn-warning-text); }
+
 .tasknotes-plugin .task-card--layout-inline .task-card__metadata-date > .task-card__date-value {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -3798,6 +3908,16 @@ body.is-mobile .tasknotes-plugin .task-card--layout-inline .task-card__main-row 
     display: grid;
     grid-template-columns: var(--tn-touch-target) minmax(0, 1fr) var(--tn-touch-target);
     gap: 0;
+}
+
+/* No status or priority shown: drop the empty lead column so the title starts at the edge. */
+body.is-mobile .tasknotes-plugin .task-card--layout-inline.task-card--no-lead .task-card__main-row {
+    grid-template-columns: 0 minmax(0, 1fr) var(--tn-touch-target);
+}
+
+/* On a checkbox line the checkbox and convert button share the card's line. */
+body.is-mobile .tasknotes-inline-widget-host--task-item > .tasknotes-plugin.tasknotes-inline-widget:not(.tasknotes-inline-widget--sentence) .task-card--layout-inline {
+    width: calc(100% - 2em);
 }
 
 body.is-mobile .tasknotes-plugin .task-card--layout-inline .task-card__content {
@@ -3925,13 +4045,21 @@ body.is-mobile .tasknotes-plugin.tasknotes-inline-widget--sentence .task-card__i
     container-type: inline-size;
 }
 
-.markdown-preview-view .tasknotes-inline-widget-host {
+/* The host (a reading-mode task list item or a live-preview line) is the size
+   container, so the widget can stay inline beside CodeMirror's widget buffers
+   instead of opening blank line boxes above and below the card. */
+.tasknotes-inline-widget-host {
     container-type: inline-size;
 }
 
-.markdown-preview-view .tasknotes-inline-widget-host > .tasknotes-plugin.tasknotes-inline-widget:not(.tasknotes-inline-widget--sentence) {
+.tasknotes-inline-widget-host > .tasknotes-plugin.tasknotes-inline-widget:not(.tasknotes-inline-widget--sentence),
+.callout-title-inner .tasknotes-plugin.tasknotes-inline-widget:not(.tasknotes-inline-widget--sentence) {
     display: inline;
     container-type: normal;
+}
+
+.callout-title-inner .tasknotes-plugin.tasknotes-inline-widget:not(.tasknotes-inline-widget--sentence) .task-card--layout-inline {
+    max-width: 100%;
 }
 
 @container (max-width: 480px) {
@@ -3949,6 +4077,19 @@ body.is-mobile .tasknotes-plugin.tasknotes-inline-widget--sentence .task-card__i
         grid-template-rows: auto var(--tn-touch-target);
         gap: 0;
         width: 100%;
+    }
+
+    .tasknotes-plugin.tasknotes-inline-widget:not(.tasknotes-inline-widget--sentence) .task-card--layout-inline.task-card--no-lead .task-card__main-row {
+        grid-template-columns: 0 minmax(0, 1fr) repeat(2, var(--tn-touch-target));
+    }
+
+    .tasknotes-inline-widget-host--task-item > .tasknotes-plugin.tasknotes-inline-widget:not(.tasknotes-inline-widget--sentence) .task-card--layout-inline {
+        width: calc(100% - 2em);
+    }
+
+    /* A one-row card centres on the line, level with a bullet or checkbox. */
+    .tasknotes-plugin.tasknotes-inline-widget:not(.tasknotes-inline-widget--sentence) .task-card--layout-inline.task-card--metadata-empty {
+        vertical-align: middle;
     }
 
     .tasknotes-plugin.tasknotes-inline-widget:not(.tasknotes-inline-widget--sentence) .task-card--layout-inline .task-card__content {
@@ -4012,15 +4153,15 @@ body.is-mobile .tasknotes-plugin.tasknotes-inline-widget--sentence .task-card__i
         min-height: var(--tn-touch-target);
     }
 
-    .tasknotes-plugin.tasknotes-inline-widget:not(.tasknotes-inline-widget--sentence) .task-card--layout-inline.task-card--metadata-empty .task-card__main-row {
+    .tasknotes-plugin.tasknotes-inline-widget:not(.tasknotes-inline-widget--sentence) .task-card--layout-inline.task-card--metadata-empty > .task-card__main-row {
         grid-template-rows: var(--tn-touch-target);
     }
 
-    .tasknotes-plugin.tasknotes-inline-widget:not(.tasknotes-inline-widget--sentence) .task-card--layout-inline.task-card--metadata-empty .task-card__title {
+    .tasknotes-plugin.tasknotes-inline-widget:not(.tasknotes-inline-widget--sentence) .task-card--layout-inline.task-card--metadata-empty > :where(.task-card__main-row) .task-card__title {
         grid-column: 2;
     }
 
-    .tasknotes-plugin.tasknotes-inline-widget:not(.tasknotes-inline-widget--sentence) .task-card--layout-inline.task-card--metadata-empty :is(.task-card__priority-dot, .task-card__context-menu, .task-card__content, .task-card__status-dot) {
+    .tasknotes-plugin.tasknotes-inline-widget:not(.tasknotes-inline-widget--sentence) .task-card--layout-inline.task-card--metadata-empty > :where(.task-card__main-row) :is(.task-card__priority-dot, .task-card__context-menu, .task-card__content, .task-card__status-dot) {
         grid-row: 1;
     }
 
@@ -4034,6 +4175,72 @@ body.is-mobile .tasknotes-plugin.tasknotes-inline-widget--sentence .task-card__i
         grid-column: 4;
         grid-row: 2;
         opacity: 1;
+    }
+}
+
+/* Tags, contexts, projects and attachments sit in a row with a gap, as on Bases cards. The
+   inline property rule above makes each property `display: inline`, which stacked tags one per
+   line and ran contexts together. */
+.tasknotes-plugin .task-card--layout-inline .task-card__metadata-property.task-card__metadata-chips {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--tn-space-1);
+}
+
+/* Show all properties on inline task cards (#2595). A task link on its own line puts its
+   properties on their own lines under the title, indented to it, instead of collapsing them into
+   +N. Links inside a sentence still hide their properties. */
+body .tasknotes-plugin .task-card--layout-inline.task-card--metadata-wrap {
+    white-space: normal;
+}
+
+body .tasknotes-plugin .task-card--layout-inline.task-card--metadata-wrap .task-card__metadata {
+    flex-wrap: wrap;
+    max-width: 100%;
+    overflow: visible;
+    white-space: normal;
+}
+
+body .tasknotes-plugin .task-card--layout-inline.task-card--metadata-wrap .task-card__metadata-values {
+    flex-wrap: wrap;
+    overflow: visible;
+}
+
+/* Wide notes: status, priority, title and menu on the first row, the properties under the title. */
+@container (min-width: 481px) {
+    body:not(.is-mobile) .tasknotes-plugin .task-card--layout-inline.task-card--metadata-wrap > .task-card__main-row {
+        display: grid;
+        grid-template-columns: auto auto minmax(0, 1fr) auto;
+        gap: 0 var(--tn-space-1);
+        align-items: center;
+        width: 100%;
+    }
+
+    body:not(.is-mobile) .tasknotes-plugin .task-card--layout-inline.task-card--metadata-wrap > .task-card__main-row > .task-card__status-dot {
+        grid-area: 1 / 1;
+    }
+
+    body:not(.is-mobile) .tasknotes-plugin .task-card--layout-inline.task-card--metadata-wrap > .task-card__main-row > .task-card__priority-dot {
+        grid-area: 1 / 2;
+    }
+
+    body:not(.is-mobile) .tasknotes-plugin .task-card--layout-inline.task-card--metadata-wrap > .task-card__main-row > .task-card__content {
+        grid-area: 1 / 3;
+    }
+
+    body:not(.is-mobile) .tasknotes-plugin .task-card--layout-inline.task-card--metadata-wrap > .task-card__main-row > .task-card__context-menu {
+        grid-area: 1 / 4;
+    }
+
+    body:not(.is-mobile) .tasknotes-plugin .task-card--layout-inline.task-card--metadata-wrap > .task-card__main-row > .task-card__metadata {
+        grid-area: 2 / 3 / 3 / 5;
+    }
+}
+
+/* Narrow notes keep their stacked grid; the properties row grows with its lines. */
+@container (max-width: 480px) {
+    body .tasknotes-plugin.tasknotes-inline-widget:not(.tasknotes-inline-widget--sentence) .task-card--layout-inline.task-card--metadata-wrap .task-card__main-row {
+        grid-template-rows: auto minmax(var(--tn-touch-target), auto);
     }
 }
 
@@ -5280,7 +5487,7 @@ body.is-mobile .tasknotes-plugin.tasknotes-inline-widget--sentence .task-card__i
         background: var(--background-modifier-hover);
     }
 }
-.tasknotes-plugin .action-icon:not(.tn-chip--property) .icon {
+.tasknotes-plugin .action-icon:not(.tn-chip--property) .tn-task-modal__action-glyph {
     width: 16px;
     height: 16px;
     color: var(--text-muted);
@@ -5288,7 +5495,7 @@ body.is-mobile .tasknotes-plugin.tasknotes-inline-widget--sentence .task-card__i
 }
 
 @media (hover: hover) {
-    .tasknotes-plugin .action-icon:hover:not(:disabled):not([aria-disabled="true"]) .icon {
+    .tasknotes-plugin .action-icon:hover:not(:disabled):not([aria-disabled="true"]) .tn-task-modal__action-glyph {
         color: var(--text-normal);
     }
 }
@@ -9387,9 +9594,9 @@ body.is-mobile .tasknotes-plugin .mini-calendar-view__grid .mini-calendar-view__
 
 /* ===== vendor/tasknotes-calendar/calendar.css ===== */
 /*
- * Pinned host copy of @tasknotes/calendar 0.1.11 dist/calendar.css (MIT, see
- * LICENSE beside this file; upstream sha256 831186441ed7759c15b70967863f0fa4
- * 6adbbef10c30397bd4099e48b0c1f77b). build-css.mjs bundles this file in place
+ * Pinned host copy of @tasknotes/calendar 0.1.13 dist/calendar.css (MIT, see
+ * LICENSE beside this file; upstream sha256 a2f7e17719334df98bd436c4c4399cbe8
+ * e438461cdff0a10d8b34cc7444482e6). build-css.mjs bundles this file in place
  * of the package stylesheet so styles.css passes the plugin's stylelint rules.
  * Changes from upstream are marked "Host:" and keep the upstream behaviour:
  * short hex colours expanded; !important replaced by specificity, source order
@@ -9877,6 +10084,18 @@ body.is-mobile .tasknotes-plugin .mini-calendar-view__grid .mini-calendar-view__
 }
 .tnc-more-layer > * {
 	pointer-events: auto;
+}
+/*
+ * A time-grid selection paints above timed items (inline z-index = overlap
+ * column + 1, 20 on hover) and "+N" stacks (30), and its labelled mirror is
+ * opaque, so the time label stays readable over existing items. Dragged items
+ * and drag mirrors (40) stay above it.
+ */
+.tnc-col > .tnc-sel-layer {
+	z-index: 35;
+}
+.tnc-col > .tnc-sel-layer > .tnc-sel--mirror {
+	background: linear-gradient(var(--tnc-accent-soft), var(--tnc-accent-soft)), var(--tnc-surface);
 }
 .tnc-sel {
 	position: absolute;
@@ -12012,6 +12231,14 @@ body.is-mobile .timeblock-attachment-remove {
     font-weight: inherit;
 }
 
+/* In fill mode the list's scroller takes the height left in the view, so its content height is
+   never used. Size containment stops each layout of a card (fitting its metadata behind +N, for
+   one) from laying out the whole list again to find that height (#2716). Auto-height lists, such
+   as embeds and the month day panel, size to their content and are left alone. */
+.tasknotes-plugin .tnc--height-fill > .tnc-view > .tnc-list > .tnc-list-scroll {
+    contain: size;
+}
+
 .tasknotes-plugin .tnc-list-day {
     padding: var(--tn-space-3) var(--tn-space-3) var(--tn-space-2);
     background: var(--tn-bg-primary);
@@ -12179,8 +12406,11 @@ body.is-mobile .timeblock-attachment-remove {
     display: none;
 }
 
+/* Timed items query their own height. Their font size is the title's, so the em lengths in
+   the line-count queries below follow Obsidian's font size setting. */
 .tasknotes-plugin .tnc-item--timed:not(.tnc-item--list):not(.tnc-item--indicator) {
     container-type: size;
+    font-size: var(--tn-type-sm);
 }
 
 .tasknotes-plugin .tn-calendar-deadline-marker {
@@ -12208,26 +12438,65 @@ body.is-mobile .timeblock-attachment-remove {
     }
 }
 
-@container (min-height: 40px) {
-    .tasknotes-plugin .tnc-item--timed .tn-calendar-event-title {
+/* Stacked items keep the time on its own line and give the title the whole lines left over,
+   so the last visible line ends in an ellipsis instead of being cut through. In em of the
+   title font, n title lines need (1.25n + 1.15)em + 1px: 1.25em per title line, 1.15em for
+   the time and a 1px gap. */
+.tasknotes-plugin .tnc-item--timed:not(.is-short) .tn-calendar-event-title {
+    line-height: 1.25;
+}
+
+.tasknotes-plugin .tnc-item--timed:not(.is-short):not(.tnc-item--list) .tnc-item-time {
+    line-height: calc(var(--tn-type-sm) * 1.15);
+}
+
+/* Too short for a title line above the time: lay them out on one row, as short items are. */
+@container (height < calc(2.4em + 1px)) {
+    .tasknotes-plugin .tnc-item--timed:not(.is-short) .tnc-item-main {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--tn-space-2);
+    }
+
+    .tasknotes-plugin .tnc-item--timed:not(.is-short) .tnc-item-title {
+        align-items: center;
+        flex: 1 1 auto;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    .tasknotes-plugin .tnc-item--timed:not(.is-short) .tn-calendar-event-title {
+        display: block;
+        white-space: nowrap;
+    }
+}
+
+@container (height >= calc(3.65em + 1px)) {
+    .tasknotes-plugin .tnc-item--timed:not(.is-short) .tn-calendar-event-title {
         -webkit-line-clamp: 2;
     }
 }
 
-@container (min-height: 60px) {
-    .tasknotes-plugin .tnc-item--timed .tn-calendar-event-title {
+@container (height >= calc(4.9em + 1px)) {
+    .tasknotes-plugin .tnc-item--timed:not(.is-short) .tn-calendar-event-title {
         -webkit-line-clamp: 3;
     }
 }
 
-@container (min-height: 80px) {
-    .tasknotes-plugin .tnc-item--timed .tn-calendar-event-title {
+@container (height >= calc(6.15em + 1px)) {
+    .tasknotes-plugin .tnc-item--timed:not(.is-short) .tn-calendar-event-title {
         -webkit-line-clamp: 4;
     }
 }
 
-@container (min-height: 120px) {
-    .tasknotes-plugin .tnc-item--timed .tn-calendar-event-title {
+@container (height >= calc(7.4em + 1px)) {
+    .tasknotes-plugin .tnc-item--timed:not(.is-short) .tn-calendar-event-title {
+        -webkit-line-clamp: 5;
+    }
+}
+
+@container (height >= calc(8.65em + 1px)) {
+    .tasknotes-plugin .tnc-item--timed:not(.is-short) .tn-calendar-event-title {
         -webkit-line-clamp: 6;
     }
 }
@@ -12707,7 +12976,14 @@ body.is-mobile.tn-calendar-has-selection .tn-toast {
     background: none;
 }
 
+/* List rows have square corners and no shadow, unlike task blocks on the grids (.fc-task-event). */
 .tasknotes-plugin .tnc .tnc-item--list {
+    box-shadow: none;
+    border-radius: var(--tn-radius-none);
+}
+
+/* An event row with a linked note shows the note icon, not the grid's ring, which outranks the rule above. */
+.tasknotes-plugin .tnc .tnc-item--list.has-related-note {
     box-shadow: none;
 }
 
@@ -12746,6 +13022,25 @@ body.is-mobile.tn-calendar-has-selection .tn-toast {
     font-size: var(--tn-type-2xs);
     font-variant-numeric: tabular-nums;
     overflow-wrap: normal;
+}
+
+.tasknotes-plugin .tn-calendar-list-stamp[role="button"] {
+    margin-inline: calc(-1 * var(--tn-space-half));
+    padding-inline: var(--tn-space-half);
+    border-radius: var(--tn-radius-sm);
+    cursor: var(--cursor);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    body:not(.is-mobile) .tasknotes-plugin .tn-calendar-list-stamp[role="button"]:hover {
+        background: var(--tn-hover);
+        color: var(--tn-text-normal);
+    }
+}
+
+.tasknotes-plugin .tn-calendar-list-stamp[role="button"]:focus-visible {
+    outline: 2px solid var(--tn-focus-ring);
+    outline-offset: -2px;
 }
 
 .tasknotes-plugin :is(.tn-calendar-list-scheduled, .tn-calendar-list-deadline) svg {
@@ -12841,7 +13136,8 @@ body.is-mobile.tn-calendar-has-selection .tn-toast {
 }
 
 .tasknotes-plugin .tn-calendar-agenda-strip .tnc-strip-head,
-.tasknotes-plugin .tnc-list-day-link {
+.tasknotes-plugin .tnc-list-day-link,
+.tasknotes-plugin .tnc-list-day > .tn-calendar-day-heading {
     min-height: var(--tn-touch-target);
 }
 
@@ -13021,7 +13317,15 @@ body.is-mobile.tn-calendar-has-selection .tn-toast {
 	}
 
 }
-.tasknotes-plugin .tnc-col-actual :is(.tnc-item-title, .tn-calendar-event-title) {
+/* Tracked-time items keep the status glyphs and the title on one line. A block title
+   row pushed the text below the glyphs, where overflow clipped it. */
+.tasknotes-plugin .tnc-col-actual .tnc-item-title {
+    display: flex;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.tasknotes-plugin .tnc-col-actual .tn-calendar-event-title {
     display: block;
     white-space: nowrap;
     overflow-wrap: normal;
@@ -13344,6 +13648,12 @@ body.is-mobile.tn-calendar-has-selection .tn-toast {
 }
 
 .tasknotes-plugin #bases-calendar:not(.tn-calendar-composition) .tnc-dg--chips .tnc-dg-dots-more {
+    pointer-events: auto;
+    cursor: var(--cursor-link, pointer);
+}
+
+/* Without the day panel, chips are the tasks themselves: click, drag and right-click them (#2641). */
+.tasknotes-plugin #bases-calendar:not(.tn-calendar-composition) .tnc-dg--chips .tnc-dg-dots > .tnc-item--indicator {
     pointer-events: auto;
     cursor: var(--cursor-link, pointer);
 }
@@ -14764,12 +15074,19 @@ body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-task
     grid-template-rows: auto minmax(var(--tn-task-line-control), auto);
 }
 
-body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-tasknotesTaskList, .tasknotes-plugin .tn-calendar-list-card) .task-card.task-card--metadata-empty:not(.task-card--layout-inline) .task-card__main-row {
+body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-tasknotesTaskList, .tasknotes-plugin .tn-calendar-list-card) .task-card.task-card--metadata-empty:not(.task-card--layout-inline) > .task-card__main-row {
     grid-template-rows: minmax(var(--tn-board-control-size), auto);
 }
 
-body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-tasknotesTaskList, .tasknotes-plugin .tn-calendar-list-card) .task-card.task-card--metadata-empty:not(.task-card--layout-inline) :is(.task-card__status-dot, .task-card__priority-dot) {
-    align-self: center;
+body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-tasknotesTaskList, .tasknotes-plugin .tn-calendar-list-card) .task-card.task-card--metadata-empty:not(.task-card--layout-inline) > :where(.task-card__main-row) :is(.task-card__status-dot, .task-card__priority-dot) {
+    align-self: start;
+}
+
+/* Status and priority line up with the first line of the title, also when it wraps (#2613):
+   the title starts lower by half the difference between the control and its line height. */
+body.is-mobile :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-tasknotesTaskList, .tasknotes-plugin .tn-calendar-list-card) .task-card:not(.task-card--layout-inline) > .task-card__main-row .task-card__title-text {
+    align-self: start;
+    margin-top: max(0px, calc((var(--tn-board-control-size) - var(--tn-type-md) * 1.4) / 2));
 }
 
 body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-tasknotesTaskList, .tasknotes-plugin .tn-calendar-list-card) .task-card .task-card__content {
@@ -14782,7 +15099,7 @@ body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-task
     flex-wrap: wrap;
 }
 
-body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-tasknotesTaskList, .tasknotes-plugin .tn-calendar-list-card) .task-card:not(.task-card--has-interactive-badges) .task-card__metadata {
+body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-tasknotesTaskList, .tasknotes-plugin .tn-calendar-list-card) .task-card:not(.task-card--has-interactive-badges) > :where(.task-card__main-row) .task-card__metadata {
     grid-column: 2 / -1;
 }
 
@@ -14814,7 +15131,7 @@ body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-task
 }
 
 /* Without metadata the badges join the first line, before the priority. */
-body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-tasknotesTaskList, .tasknotes-plugin .tn-calendar-list-card) .task-card.task-card--metadata-empty .task-card__badges.task-card__badges--interactive {
+body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-tasknotesTaskList, .tasknotes-plugin .tn-calendar-list-card) .task-card.task-card--metadata-empty > :where(.task-card__main-row) .task-card__badges.task-card__badges--interactive {
     grid-column: 3;
 }
 
@@ -14849,7 +15166,9 @@ body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-task
    apart whatever gap its container uses: the item's start margin makes up the difference, and the
    dot is centred in that space. The dot is never part of a link or hover background, and the
    item's measured width (which decides what fits on the line) includes the space.
-   --tn-meta-line-gap is the metadata line's own gap, set where that gap is set. */
+   --tn-meta-line-gap is the metadata line's own gap, set where that gap is set.
+   Cards that wrap their metadata ("Show all properties on task cards") have no dots: one would
+   land at the start of a wrapped line, so the items are spaced by a wider gap instead. */
 .tasknotes-plugin .task-card:not(.task-card--layout-inline) .task-card__metadata {
     --tn-meta-gap: var(--tn-space-2);
     --tn-meta-separator-width: 14px;
@@ -14859,20 +15178,20 @@ body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-task
     gap: var(--tn-meta-gap);
 }
 
-.tasknotes-plugin .task-card:not(.task-card--layout-inline) .task-card__date-slot--scheduled:not([hidden]) ~ .task-card__date-slot--due:not([hidden]) {
+.tasknotes-plugin .task-card:not(.task-card--layout-inline, .task-card--metadata-wrap) .task-card__date-slot--scheduled:not([hidden]) ~ .task-card__date-slot--due:not([hidden]) {
     position: relative;
     margin-inline-start: calc(var(--tn-meta-separator-width) - var(--tn-meta-line-gap, var(--tn-space-1)));
 }
 
-.tasknotes-plugin .task-card:not(.task-card--layout-inline) .task-card__metadata-values > :not([hidden]) ~ :not([hidden]),
-.tasknotes-plugin .task-card:not(.task-card--layout-inline) .task-card__metadata-chips > :not([hidden]) ~ :not([hidden]) {
+.tasknotes-plugin .task-card:not(.task-card--layout-inline, .task-card--metadata-wrap) .task-card__metadata-values > :not([hidden]) ~ :not([hidden]),
+.tasknotes-plugin .task-card:not(.task-card--layout-inline, .task-card--metadata-wrap) .task-card__metadata-chips > :not([hidden]) ~ :not([hidden]) {
     position: relative;
     margin-inline-start: calc(var(--tn-meta-separator-width) - var(--tn-meta-gap));
 }
 
-.tasknotes-plugin .task-card:not(.task-card--layout-inline) .task-card__date-slot--scheduled:not([hidden]) ~ .task-card__date-slot--due:not([hidden])::before,
-.tasknotes-plugin .task-card:not(.task-card--layout-inline) .task-card__metadata-values > :not([hidden]) ~ :not([hidden])::before,
-.tasknotes-plugin .task-card:not(.task-card--layout-inline) .task-card__metadata-chips > :not([hidden]) ~ :not([hidden])::before {
+.tasknotes-plugin .task-card:not(.task-card--layout-inline, .task-card--metadata-wrap) .task-card__date-slot--scheduled:not([hidden]) ~ .task-card__date-slot--due:not([hidden])::before,
+.tasknotes-plugin .task-card:not(.task-card--layout-inline, .task-card--metadata-wrap) .task-card__metadata-values > :not([hidden]) ~ :not([hidden])::before,
+.tasknotes-plugin .task-card:not(.task-card--layout-inline, .task-card--metadata-wrap) .task-card__metadata-chips > :not([hidden]) ~ :not([hidden])::before {
     content: "·";
     position: absolute;
     inset-block: 0;
@@ -14890,7 +15209,7 @@ body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-task
 /* After a date the dot opens the properties group. The group clips its overflow, so this dot is a
    zero-width flex item inside it, half the separator width from the date and from the first property,
    with the glyph centred on it. */
-.tasknotes-plugin .task-card:not(.task-card--layout-inline) .task-card__metadata--dated > .task-card__metadata-values::before {
+.tasknotes-plugin .task-card:not(.task-card--layout-inline, .task-card--metadata-wrap) .task-card__metadata--dated > .task-card__metadata-values::before {
     content: "·";
     display: flex;
     justify-content: center;
@@ -14917,25 +15236,25 @@ body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-task
         grid-column: 2 / -1;
     }
 
-    body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-tasknotesTaskList, .tasknotes-plugin .tn-calendar-list-card) .task-card.task-card--has-interactive-badges:not(.task-card--layout-inline, .task-card--metadata-empty) .task-card__main-row {
+    body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-tasknotesTaskList, .tasknotes-plugin .tn-calendar-list-card) .task-card.task-card--has-interactive-badges:not(.task-card--layout-inline, .task-card--metadata-empty) > .task-card__main-row {
         grid-template-rows: auto minmax(var(--tn-board-control-size), auto) auto;
     }
 
-    body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-tasknotesTaskList, .tasknotes-plugin .tn-calendar-list-card) .task-card.task-card--has-interactive-badges:not(.task-card--layout-inline, .task-card--metadata-empty) :is(.task-card__content, .task-card__title) {
+    body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-tasknotesTaskList, .tasknotes-plugin .tn-calendar-list-card) .task-card.task-card--has-interactive-badges:not(.task-card--layout-inline, .task-card--metadata-empty) > :where(.task-card__main-row) :is(.task-card__content, .task-card__title) {
         grid-row: 1 / span 3;
     }
 
-    body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-tasknotesTaskList, .tasknotes-plugin .tn-calendar-list-card) .task-card.task-card--has-interactive-badges:not(.task-card--layout-inline, .task-card--metadata-empty) .task-card__badges.task-card__badges--interactive {
+    body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-tasknotesTaskList, .tasknotes-plugin .tn-calendar-list-card) .task-card.task-card--has-interactive-badges:not(.task-card--layout-inline, .task-card--metadata-empty) > :where(.task-card__main-row) .task-card__badges.task-card__badges--interactive {
         grid-column: 2 / -1;
         grid-row: 3;
         justify-self: start;
     }
 
-    body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-tasknotesTaskList, .tasknotes-plugin .tn-calendar-list-card) .task-card.task-card--metadata-empty:not(.task-card--layout-inline) .task-card__main-row {
+    body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-tasknotesTaskList, .tasknotes-plugin .tn-calendar-list-card) .task-card.task-card--metadata-empty:not(.task-card--layout-inline) > .task-card__main-row {
         grid-template-rows: auto minmax(var(--tn-board-control-size), auto);
     }
 
-    body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-tasknotesTaskList, .tasknotes-plugin .tn-calendar-list-card) .task-card.task-card--metadata-empty:not(.task-card--layout-inline) .task-card__priority-dot {
+    body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-tasknotesTaskList, .tasknotes-plugin .tn-calendar-list-card) .task-card.task-card--metadata-empty:not(.task-card--layout-inline) > :where(.task-card__main-row) .task-card__priority-dot {
         grid-row: 2;
     }
 }
@@ -14999,6 +15318,10 @@ body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-task
         margin-block: min(0px, calc((var(--tn-task-title-line) - var(--tn-control-sm)) / 2));
     }
 
+    body:not(.is-mobile) .tasknotes-plugin.tn-tasknotesTaskList .task-card:not(.task-card--layout-inline) > .task-card__main-row .task-card__title-text {
+        margin-top: 0;
+    }
+
     body:not(.is-mobile) .tasknotes-plugin.tn-tasknotesTaskList .task-card:not(.task-card--layout-inline) :is(.task-card__metadata-date, .task-card__metadata-overflow, .task-card__badges) {
         margin-block: min(0px, calc((var(--tn-task-meta-line) - var(--tn-control-sm)) / 2));
     }
@@ -15013,7 +15336,7 @@ body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-task
 @media (hover: hover) and (pointer: fine) {
     @container tn-task-list (min-width: 640px) {
         body:not(.is-mobile) .tasknotes-plugin.tn-tasknotesTaskList .task-card:not(.task-card--layout-inline) > .task-card__main-row {
-            grid-template-columns: var(--tn-task-lead, var(--tn-board-control-size)) minmax(0, max-content) auto minmax(0, 1fr) fit-content(50%) var(--tn-control-sm) var(--tn-board-control-size);
+            grid-template-columns: var(--tn-task-lead, var(--tn-board-control-size)) minmax(0, max-content) auto minmax(0, 1fr) minmax(auto, max-content) var(--tn-control-sm) var(--tn-board-control-size);
             grid-template-rows: auto;
         }
 
@@ -15021,7 +15344,7 @@ body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-task
             grid-row: 1;
         }
 
-        body:not(.is-mobile) .tasknotes-plugin.tn-tasknotesTaskList .task-card:not(.task-card--layout-inline) > .task-card__main-row > :is(.task-card__status-dot, .task-card__context-menu) {
+        body:not(.is-mobile) .tasknotes-plugin.tn-tasknotesTaskList .task-card:not(.task-card--layout-inline) > .task-card__main-row > :is(.task-card__status-dot, .task-card__priority-dot, .task-card__badges, .task-card__context-menu) {
             margin-block: 0;
         }
 
@@ -15034,6 +15357,11 @@ body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-task
             grid-row: 1;
         }
 
+        /* Controls no longer overhang here, so the title's first line centres on them. */
+        body:not(.is-mobile) .tasknotes-plugin.tn-tasknotesTaskList .task-card:not(.task-card--layout-inline) > .task-card__main-row .task-card__title-text {
+            margin-top: max(0px, calc((var(--tn-control-sm) - var(--tn-task-title-line)) / 2));
+        }
+
         body:not(.is-mobile) .tasknotes-plugin.tn-tasknotesTaskList .task-card:not(.task-card--layout-inline) .task-card__metadata {
             grid-column: 5;
             grid-row: 1;
@@ -15043,7 +15371,32 @@ body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-task
             gap: var(--tn-meta-line-gap);
             /* The end padding leaves room for the last date's hover background. */
             padding-inline: var(--tn-space-4) var(--tn-space-1);
-            overflow: hidden;
+            /* The column never gets narrower than the dates and the +N count (or, when properties
+               wrap, a short run of them), so nothing is clipped at its start. Otherwise the
+               metadata takes at most half the row, and properties that don't fit go behind +N. */
+            min-width: auto;
+            --tn-meta-dates: 0px;
+            --tn-meta-extra: calc(var(--tn-control-sm) + 2 * var(--tn-meta-line-gap));
+            max-width: max(50cqi, calc(var(--tn-space-4) + var(--tn-space-1) + var(--tn-meta-dates) + var(--tn-meta-extra)));
+        }
+
+        body:not(.is-mobile) .tasknotes-plugin.tn-tasknotesTaskList .task-card:not(.task-card--layout-inline) .task-card__metadata[data-dates="1"] {
+            --tn-meta-dates: var(--tn-task-date-width-wide);
+        }
+
+        body:not(.is-mobile) .tasknotes-plugin.tn-tasknotesTaskList .task-card:not(.task-card--layout-inline) .task-card__metadata[data-dates="2"] {
+            --tn-meta-dates: calc(2 * var(--tn-task-date-width-wide) + var(--tn-meta-line-gap));
+        }
+
+        /* "Show all properties on task cards": properties wrap between words in a run at least 12
+           characters wide, instead of shrinking to nothing and breaking after every letter. */
+        body:not(.is-mobile) .tasknotes-plugin.tn-tasknotesTaskList .task-card:not(.task-card--layout-inline) .task-card__metadata--wrap {
+            --tn-meta-extra: calc(12ch + 2 * var(--tn-meta-line-gap));
+        }
+
+        body:not(.is-mobile) .tasknotes-plugin.tn-tasknotesTaskList .task-card:not(.task-card--layout-inline) .task-card__metadata--wrap > .task-card__metadata-values {
+            min-width: 12ch;
+            justify-content: flex-end;
         }
 
         /* Dates go last, in fixed-width slots, so they line up from row to row. */
@@ -15070,11 +15423,11 @@ body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-task
             content: none;
         }
 
-        body:not(.is-mobile) .tasknotes-plugin.tn-tasknotesTaskList .task-card:not(.task-card--layout-inline) .task-card__metadata-values > :not([hidden]) ~ :not([hidden]) {
+        body:not(.is-mobile) .tasknotes-plugin.tn-tasknotesTaskList .task-card:not(.task-card--layout-inline, .task-card--metadata-wrap) .task-card__metadata-values > :not([hidden]) ~ :not([hidden]) {
             margin-inline-start: calc(var(--tn-meta-separator-width) - var(--tn-meta-gap));
         }
 
-        body:not(.is-mobile) .tasknotes-plugin.tn-tasknotesTaskList .task-card:not(.task-card--layout-inline) .task-card__metadata-values > :not([hidden]) ~ :not([hidden])::before {
+        body:not(.is-mobile) .tasknotes-plugin.tn-tasknotesTaskList .task-card:not(.task-card--layout-inline, .task-card--metadata-wrap) .task-card__metadata-values > :not([hidden]) ~ :not([hidden])::before {
             content: "·";
         }
 
@@ -15114,6 +15467,11 @@ body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-task
 
     body:not(.is-mobile) .tasknotes-plugin .task-card:not(.task-card--layout-inline) > .task-card__main-row > :is(.task-card__status-dot, .task-card__priority-dot) {
         justify-self: start;
+    }
+
+    body:not(.is-mobile) .tasknotes-plugin .task-card:not(.task-card--layout-inline, .tn-task-modal__task-row) > .task-card__main-row .task-card__title-text {
+        align-self: start;
+        margin-top: max(0px, calc((var(--tn-board-control-size, var(--tn-control-sm)) - var(--tn-type-md) * 1.4) / 2));
     }
 
     /* Kanban cards size to their content, so a card with only a title is one line tall. */
@@ -16030,21 +16388,6 @@ body :is(.tasknotes-plugin .kanban-view__card-wrapper, .tasknotes-plugin.tn-task
 .tasknotes-plugin.pomodoro-view--very-narrow .task-card,
 .tasknotes-plugin.pomodoro-view--narrow .task-card {
     font-size: var(--tn-type-xs);
-}
-
-body:not(.is-mobile) .tasknotes-plugin:is(.pomodoro-view--very-narrow, .pomodoro-view--narrow) .task-card__main-row {
-    flex-wrap: wrap;
-}
-
-body:not(.is-mobile) .tasknotes-plugin:is(.pomodoro-view--very-narrow, .pomodoro-view--narrow) .task-card__content {
-    flex: 1 0 100%;
-    order: -1;
-    padding-right: 0;
-}
-
-body:not(.is-mobile) .tasknotes-plugin:is(.pomodoro-view--very-narrow, .pomodoro-view--narrow) .task-card__title {
-    display: block;
-    width: 100%;
 }
 
 body:not(.is-mobile) .tasknotes-plugin:is(.pomodoro-view--very-narrow, .pomodoro-view--narrow) .task-card .task-card__title-text {
@@ -17408,6 +17751,19 @@ body.is-mobile .tasknotes-plugin .tasknotes-settings__card-action-btn {
     fill: none;
 }
 
+.modal.mod-settings .tn-migration-recovery-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-4-2);
+}
+
+.modal.mod-settings .tn-migration-recovery-path {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--size-4-1);
+}
+
 /* ===== styles/field-manager.css ===== */
 .tasknotes-plugin .field-manager {
 	display: flex;
@@ -17949,11 +18305,29 @@ body.is-mobile .tasknotes-plugin .tasknotes-settings__card-action-btn {
 }
 
 /* Notes in side panes inherit Obsidian's readable-line padding. Let TaskNotes Base
-   embeds reclaim that padding so the cards line up with directly opened Bases views. */
-.mod-left-split .markdown-preview-view .internal-embed.bases-embed.tasknotes-view-active {
+   embeds reclaim that padding so the cards line up with directly opened Bases views
+   (#765, #2587). */
+:is(.mod-left-split, .mod-right-split) .markdown-preview-view .internal-embed.bases-embed.tasknotes-view-active {
 	margin-inline: calc(-1 * var(--file-margins, var(--size-4-5)));
 	max-width: calc(100% + var(--file-margins, var(--size-4-5)) + var(--file-margins, var(--size-4-5)));
 	width: calc(100% + var(--file-margins, var(--size-4-5)) + var(--file-margins, var(--size-4-5)));
+}
+
+/* Live Preview forces `margin: 0 !important` on editor blocks, so shift the embed instead. */
+:is(.mod-left-split, .mod-right-split) .markdown-source-view.mod-cm6.is-live-preview .cm-content > .internal-embed.bases-embed.tasknotes-view-active {
+	position: relative;
+	inset-inline-start: calc(-1 * var(--file-margins, var(--size-4-5)));
+	max-width: calc(100% + var(--file-margins, var(--size-4-5)) + var(--file-margins, var(--size-4-5)));
+	width: calc(100% + var(--file-margins, var(--size-4-5)) + var(--file-margins, var(--size-4-5)));
+}
+
+/* A TaskNotes view embedded in a table cell (#2590). Table columns size to their content and a
+   Base embed has no width of its own, so the cell shrank until each card was only its status
+   and priority icons. Give the embed a readable minimum width, and undo the cell's text
+   alignment so titles stay left-aligned in centred columns. */
+:is(td, th) .internal-embed.bases-embed.tasknotes-view-active {
+	min-width: min(18rem, 80vw);
+	text-align: start;
 }
 
 /* Bases TaskNotes List View Container */
@@ -18016,6 +18390,12 @@ body.is-mobile .tasknotes-plugin .tasknotes-settings__card-action-btn {
     flex-wrap: wrap;
     height: auto;
     min-width: 0;
+}
+
+/* Obsidian fixes the header at --bases-header-height. Let it grow with the
+   wrapping toolbar, or embeds clip the tops of the first row of controls. */
+.tasknotes-view-active .bases-header {
+    height: auto;
 }
 
 .tasknotes-view-active {
@@ -18232,6 +18612,8 @@ body.is-mobile .tasknotes-plugin .tasknotes-settings__card-action-btn {
    viewport-height space inside the note. */
 .mod-left-split .internal-embed .tn-tasknotesTaskList,
 .mod-left-split .markdown-embed .tn-tasknotesTaskList,
+.mod-right-split .internal-embed .tn-tasknotesTaskList,
+.mod-right-split .markdown-embed .tn-tasknotesTaskList,
 body.is-popout-window .internal-embed .tn-tasknotesTaskList,
 body.is-popout-window .markdown-embed .tn-tasknotesTaskList {
     height: auto;
@@ -18239,6 +18621,8 @@ body.is-popout-window .markdown-embed .tn-tasknotesTaskList {
 
 .mod-left-split .internal-embed .tn-tasknotesTaskList .tn-bases-items-container,
 .mod-left-split .markdown-embed .tn-tasknotesTaskList .tn-bases-items-container,
+.mod-right-split .internal-embed .tn-tasknotesTaskList .tn-bases-items-container,
+.mod-right-split .markdown-embed .tn-tasknotesTaskList .tn-bases-items-container,
 body.is-popout-window .internal-embed .tn-tasknotesTaskList .tn-bases-items-container,
 body.is-popout-window .markdown-embed .tn-tasknotesTaskList .tn-bases-items-container {
     flex: 0 1 auto;
@@ -18248,8 +18632,8 @@ body.is-popout-window .markdown-embed .tn-tasknotesTaskList .tn-bases-items-cont
 
 /* Let the note be the sticky/virtual scroll root, rather than an unbounded
    Bases wrapper that never actually scrolls. */
-:is(.mod-left-split, body.is-popout-window) .markdown-preview-view .tasknotes-list-embed,
-:is(.mod-left-split, body.is-popout-window) .markdown-preview-view .tasknotes-list-embed .bases-view {
+:is(.mod-left-split, .mod-right-split, body.is-popout-window) .markdown-preview-view .tasknotes-list-embed,
+:is(.mod-left-split, .mod-right-split, body.is-popout-window) .markdown-preview-view .tasknotes-list-embed .bases-view {
     overflow: visible;
 }
 

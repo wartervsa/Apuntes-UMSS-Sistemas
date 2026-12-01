@@ -1,7 +1,7 @@
 ---
 kind: mdbase.type
 name: task
-version: 5
+version: 6
 description: A task managed by TaskNotes.
 match:
   where:
@@ -40,12 +40,16 @@ schema:
             format: date
           - type: string
             format: date-time
+          - type: string
+            format: local-date-time
       scheduled:
         anyOf:
           - type: string
             format: date
           - type: string
             format: date-time
+          - type: string
+            format: local-date-time
       contexts:
         type: array
         items:
@@ -74,11 +78,17 @@ schema:
         type: string
         format: date
       dateCreated:
-        type: string
-        format: date-time
+        anyOf:
+          - type: string
+            format: date-time
+          - type: string
+            format: local-date-time
       dateModified:
-        type: string
-        format: date-time
+        anyOf:
+          - type: string
+            format: date-time
+          - type: string
+            format: local-date-time
       recurrence:
         type: string
       recurrence_anchor:
@@ -236,14 +246,12 @@ collection:
     occurrence_next_trigger: completion
   links:
     projects[]:
-      target_type: any
       validate_exists: false
     assignees[]:
       validate_exists: false
     attachments[]:
       validate_exists: false
     occurrence_template:
-      target_type: any
       validate_exists: false
     recurrence_parent:
       target_type: task
@@ -276,7 +284,7 @@ lifecycle:
         now: true
 implements:
   - contract: tasknotes.task
-    version: 0.3.0-rc.6
+    version: 0.3.0-rc.7
     fields:
       id: id
       title: title
