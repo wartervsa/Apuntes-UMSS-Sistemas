@@ -25,13 +25,14 @@
             "id": "c45b0a8a2aa0345f",
             "type": "leaf",
             "state": {
-              "type": "bases",
+              "type": "markdown",
               "state": {
-                "file": "TaskNotes/Views/agenda-default.base",
-                "viewName": "Agenda"
+                "file": "TSO/Sistema de Archivos.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "tasknotes-simple",
-              "title": "agenda-default"
+              "icon": "lucide-file",
+              "title": "Sistema de Archivos"
             }
           }
         ],
@@ -229,21 +230,22 @@
   },
   "active": "c45b0a8a2aa0345f",
   "lastOpenFiles": [
+    "TSO/Introduccion a los sistemas operativos.md",
+    "TSO/Gestión de Memoria.md",
+    "TSO/Bloqueos Irreversibles.md",
+    "TaskNotes/Views/tasks-default.base",
+    "TSO/Sistema de Archivos.md",
+    "TaskNotes/Views/agenda-default.base",
     "TaskNotes/Views/calendar-default.base",
     "TaskNotes/Tasks/Habilidades que considero importantes.md",
-    "TaskNotes/Views/agenda-default.base",
     "TaskNotes/Tasks/Trabajo grupal - TSO.md",
     "TaskNotes/Tasks/Estudiar Calculo 2.md",
     "TaskNotes/Tasks/Realizar Hito 4 - TBD.md",
     "TaskNotes/Tasks/Aprendizaje de habilidades laborales(desde m11y26).md",
     "TaskNotes/Views/pomodoro-stats.base",
-    "TSO/Sistema de Archivos.md",
-    "TSO/Gestión de Memoria.md",
     "Screenshot_20261119_172336.png",
     "Screenshot_20261119_172310.png",
     "TSO/Parte práctica.md",
-    "TSO/Introduccion a los sistemas operativos.md",
-    "TSO/Bloqueos Irreversibles.md",
     "TSO/imagenes/Pasted image 20260707212450.png",
     "TSO/imagenes",
     "Job/Observacion de habilidades y tecnologias requeridas.md",
@@ -257,7 +259,6 @@
     "TaskNotes/Views/kanban-default.base",
     "TaskNotes/Tasks/Hablar sobre la problematica del CBA.md",
     "TaskNotes/Tasks/Arreglar wifi.md",
-    "TaskNotes/Views/tasks-default.base",
     "TaskNotes/Views/relationships.base",
     "TaskNotes/Views/mini-calendar-default.base",
     "_mdbase/settings/dev.tasknotes.md",
