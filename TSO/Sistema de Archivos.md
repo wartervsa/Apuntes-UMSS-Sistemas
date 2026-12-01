@@ -17,4 +17,5 @@ El sistemas de archivos es parte del sistema de gestion de almacenamiento. El SO
 Los archivos son un conjunto de datos relacionado logicamente, sirven como abstraccion de como y donde se almacena la informacion, se lo considera la vision del usuario. 
 ## Nombres de archivos
 Un archivo puede ser creado con un nombre para referirse a aquel, sistemas operativos como MS-DOS permiten de 1 a 8 caracteres, algunos como UNIX diferencian mayusculas y minusculas, MS-DOS no. UNIX soporta hasta 255 caracteres, tambien se puede agregar un identificador del archivo tras un '.' punto y si bien no es obligatorio, indica que tan probable es que sea un cierto tipo de archivo como ejemplo.txt, es casi seguro que es un archivo de texto. Un compilador de C podria exigir no compilar tu archivo si no tiene la extension '.c'.
-	
+## Estructura de un archivo 
+El sistema operativo brinda una vision logica de un archivo a traves se una cadena de bytes. Los programas pueden usar de forma conveniente la estructura logica interna de los datos(registros de tamano fijo, variable o estructuras en arbol/indice), ademas se maneja un puntero que indica la posicion actual(offset) desde la cual ocurrirà la proxima lectura o escritura.
