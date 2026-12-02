@@ -23,3 +23,20 @@ El sistema operativo brinda una vision logica de un archivo a traves de una cade
 En Unix y MS-DOS se tienen 2 tipos principales de archivos, archivos regulares y directorios(folders). Un archivo regular contiene la informacion del usuario. Un directorio es un tipo de archivo ques sirve para mantener la estructura del sistema de archivos. Un archivo especial por caracteres esta realacionado con entrada y salida, modelan dispositivos de E/S como terminales, impresoras y redes. Un archivo especial por bloques, son aquellos que representan un disco. 
 Generalmente un archivo normal contiene caracteres ASCII que es texto separado en lineas, este formato es comodo porque puede mostrase tal cual esta, pudiendo ser edita en cualquier editor de texto sin problemas, ademas de ser impreso tal cual. Tambien se tienen archivos binarios que indican que no son archivos ASCII y son ilegibles para un humano, si intentas imprimir dicho archivo saldran caracteres ilegibles para un humano. 
 ## Metainformacion o atributos de un archivo
+Se tiene cierta informacion como el nombre, tamano o fecha de creacion que son relevantes, esta informacion que contiene un archivo se denominan atributos del archivo. Aquellos varian que datos de sistema a sistema, podrian ser nombre, fecha de creacion/modificacion, permisos sobre el archivo, etc.
+## Operaciones con archivos
+El proposito de un archivo es almacenar informacion y poder recuperla, es por eso que podriamos entender al archivo como un conjunto de datos abstracto al cual podemos aplicar distintas operaciones como leer, escribir, modificar, borrar, etc. A los atributos del archivo tambien podemos aplicar operaciones como leer, escribir y agregar. 
+Estas operaciones son realizadas por llamadas al sistema, algunas de las comunes son: READ, WRITE, MODIFY, DELETE, RENAME, CREATE, APPEND, GET ATRRIBUTES, OPEN, CLOSE, entre otros mas. 
+# Directorios 
+Los directorios son una forma de organizar los archivos, algunos sistemas lo manejan como un tipo de archivo especial. 
+Los directorios tendrian un conjunto de entradas(conjunto de archivos) que estarian compuestos del nombre del archivo, sus atributos y su direccion fisica. Otros sistemas podrian manejar como entrada del directorio el nombre del archivo y un apuntado a una estructura de datos con los atributos y las direcciones del disco.
+Al abrir un archivo el sistema operativo busca en el directorio hasta encontrar el nombre del archivo, extrayendo los atributos y direcciones del disco ya sea directamente de las entradas o de la estructura de datos a la que apunta, colocando todo en una tabla en la memoria principal. Todas las referencias subsecuentes al archivos utilizan las informacion cargada en memoria principal.
+Un usuario puede tener tantos directorios como vea necesario 
+## Nombre de directorios
+Para los sistemas que manejan un sistema jerarquico de directorios utilizan 2 metodos: 
+### Ruta absoluta
+ /home/dylan/imagen.png
+Todos los archivos tienen una ruta absoluta, y es la direccion desde la raiz hasta el archivo.
+### Ruta relativa
+./imagen.png
+La direccion
