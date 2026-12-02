@@ -21,14 +21,14 @@ schema:
         type: string
         minLength: 1
       status:
-        enum: &a1
+        enum:
           - none
           - open
           - in-progress
           - done
         default: open
       priority:
-        enum: &a3
+        enum:
           - none
           - low
           - normal
@@ -83,12 +83,16 @@ schema:
             format: date-time
           - type: string
             format: local-date-time
+        type: string
+        format: date-time
       dateModified:
         anyOf:
           - type: string
             format: date-time
           - type: string
             format: local-date-time
+        type: string
+        format: date-time
       recurrence:
         type: string
       recurrence_anchor:
@@ -226,7 +230,7 @@ schema:
             - status
           properties:
             status:
-              enum: &a2
+              enum:
                 - done
           not:
             required:
@@ -341,9 +345,14 @@ implements:
         storage: filename
         filename_format: title
       status:
-        values: *a1
+        values:
+          - none
+          - open
+          - in-progress
+          - done
         default: open
-        completed_values: *a2
+        completed_values:
+          - done
         skipped_values: []
         definitions:
           - value: none
@@ -371,7 +380,11 @@ implements:
             is_skipped: false
             order: 3
       priority:
-        values: *a3
+        values:
+          - none
+          - low
+          - normal
+          - high
         default: normal
         definitions:
           - value: none
