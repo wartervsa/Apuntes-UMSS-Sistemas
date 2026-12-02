@@ -39,4 +39,4 @@ Para los sistemas que manejan un sistema jerarquico de directorios utilizan 2 me
 Todos los archivos tienen una ruta absoluta, y es la direccion desde la raiz hasta el archivo.
 ### Ruta relativa
 ./imagen.png
-La direccion
+La direccion de un archivo esta siempre anclada a un directorio de trabajo o directorio activo(actual)

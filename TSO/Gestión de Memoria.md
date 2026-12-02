@@ -84,10 +84,10 @@ Tenemos dos maneras de organizar las tablas. - tabla directa y tabla inversa.
 **Tabla directa**
 Puede ser única o una por cada proceso, tiene una entrada por cada página virtual, entrada que contiene el número de marco y otro registro que verifica si se encuentra o no en memoria principal. La tabla directa puede ser de un nivel o multinivel. 
 **Tabla directa de un nivel**
-![[Screenshot_20261119_172310.png]]
+![[Screenshot_20261119_172310 1.png]]
 **Tabla directa multinivel**
 Las computadoras actuales pueden llegar a tener hasta 4 niveles. 
-![[Screenshot_20261119_172336.png]]
+![[Screenshot_20261119_172336 1.png]]
 La dirección se divide en la cantidad de niveles y el valor offset. Las tablas de nivel superior contienen punteros a las subtablas qué le corresponden y solo la del último nivel contiene los marcos, bit de referencia, bit de ausente/presente y bit de modifica. Todos los niveles suelen incluir permisos(rwx), los niveles dependientes de otros tienen el permiso del nivel superior y del último nivel los permisos de algunas páginas. 
 **Tabla de páginas inversa**
 Tiene una entrada por cada marco, que indica la página asignada al marco y el proceso al que pertenece la página. 

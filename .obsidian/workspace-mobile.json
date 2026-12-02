@@ -13,12 +13,12 @@
             "state": {
               "type": "diff-view",
               "state": {
-                "aFile": ".obsidian/plugins/obsidian-git/data.json",
-                "bFile": ".obsidian/plugins/obsidian-git/data.json",
+                "aFile": ".obsidian/app.json",
+                "bFile": ".obsidian/app.json",
                 "aRef": ""
               },
               "icon": "git-pull-request",
-              "title": "Diff: data.json"
+              "title": "Diff: app.json"
             }
           },
           {
@@ -216,6 +216,8 @@
   "active": "a2e365b31cfece91",
   "lastOpenFiles": [
     "TSO/Sistema de Archivos.md",
+    "TSO/imagenes/Screenshot_20261119_172336 1.png",
+    "TSO/imagenes/Screenshot_20261119_172310 1.png",
     "TSO/imagenes/Screenshot_20261119_172310.png",
     "TSO/imagenes/Screenshot_20261119_172336.png",
     "TSO/Bloqueos Irreversibles.md",
@@ -233,8 +235,6 @@
     "TaskNotes/Tasks/Trabajo grupal - TSO.md",
     "TaskNotes/Tasks/Habilidades que considero imporatantes.md",
     "TaskNotes/Tasks/Aprendizaje de habilidades laborales(desde m11y26).md",
-    "Screenshot_20261119_172336.png",
-    "Screenshot_20261119_172310.png",
     "TSO/imagenes/Pasted image 20260726182331.png",
     "TSO/imagenes/Pasted image 20260721181242.png",
     "TSO/imagenes/Pasted image 20260721133756.png",
