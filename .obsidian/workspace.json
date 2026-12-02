@@ -25,7 +25,35 @@
             "id": "c45b0a8a2aa0345f",
             "type": "leaf",
             "state": {
+<<<<<<< main
               "type": "bases",
+=======
+              "type": "image",
+              "state": {
+                "file": "TSO/imagenes/Screenshot_20261119_172310.png"
+              },
+              "icon": "lucide-image",
+              "title": "Screenshot_20261119_172310"
+            }
+          },
+          {
+            "id": "8ecbc9de8bde6fe3",
+            "type": "leaf",
+            "state": {
+              "type": "image",
+              "state": {
+                "file": "TSO/imagenes/Screenshot_20261119_172310.png"
+              },
+              "icon": "lucide-image",
+              "title": "Screenshot_20261119_172310"
+            }
+          },
+          {
+            "id": "3e725ff37b2b0c21",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+>>>>>>> origin/main
               "state": {
                 "file": "TaskNotes/Views/agenda-default.base",
                 "viewName": "Agenda"
@@ -35,7 +63,7 @@
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -227,9 +255,23 @@
       "tasknotes:Create new task": false
     }
   },
-  "active": "c45b0a8a2aa0345f",
+  "active": "3e725ff37b2b0c21",
   "lastOpenFiles": [
+<<<<<<< main
     "TaskNotes/Tasks/Trabajo grupal - TSO.md",
+=======
+    "TSO/imagenes/Screenshot_20261119_172336.png",
+    "TSO/imagenes/Screenshot_20261119_172310.png",
+    "TSO/Sistema de Archivos.md",
+    "TaskNotes/Views/agenda-default.base",
+    "TaskNotes/Tasks/Trabajo grupal - TSO.md",
+    "TaskNotes/Views/calendar-default.base",
+    "TSO/Introduccion a los sistemas operativos.md",
+    "TSO/Gestión de Memoria.md",
+    "TSO/Bloqueos Irreversibles.md",
+    "TaskNotes/Views/tasks-default.base",
+    "TaskNotes/Tasks/Habilidades que considero importantes.md",
+>>>>>>> origin/main
     "TaskNotes/Tasks/Estudiar Calculo 2.md",
     "TaskNotes/Tasks/Realizar Hito 4 - TBD.md",
     "TaskNotes/Views/agenda-default.base",
@@ -237,10 +279,13 @@
     "TaskNotes/Tasks/Habilidades que considero imporatantes.md",
     "TaskNotes/Tasks/Aprendizaje de habilidades laborales(desde m11y26).md",
     "TaskNotes/Views/pomodoro-stats.base",
+<<<<<<< main
     "TSO/Sistema de Archivos.md",
     "TSO/Gestión de Memoria.md",
     "Screenshot_20261119_172336.png",
     "Screenshot_20261119_172310.png",
+=======
+>>>>>>> origin/main
     "TSO/Parte práctica.md",
     "TSO/Introduccion a los sistemas operativos.md",
     "TSO/Bloqueos Irreversibles.md",
