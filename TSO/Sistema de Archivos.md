@@ -39,4 +39,23 @@ Para los sistemas que manejan un sistema jerarquico de directorios utilizan 2 me
 Todos los archivos tienen una ruta absoluta, y es la direccion desde la raiz hasta el archivo.
 ### Ruta relativa
 ./imagen.png
-La direccion de un archivo esta siempre anclada a un directorio de trabajo o directorio activo(actual)
+La direccion de un archivo esta siempre anclada a un directorio de trabajo o directorio activo(actual). Si la ruta absoluta funciona como directorio de trabajo podemos manejar otros directorios como directorios de trabajo, en casi la mayoria de sistemas operativos que emplean un sistema de directorios jerarquico donde cada directorio contiene 2 entradas '.' y '..'(punto y punto punto) que '.' es el directorio actual y '..' es el directorio padre. Asi por ejemplo si queremos llegar a imagen.png podriamos usar directamente su ruta relativa(imagen.png) si nos encontramos exactamente en '/home/dylan'.
+**Rutas en Unix**
+En Unix se maneja un solo arbol de directorios('/' raiz) entonces cada dispositivo de almacenamiento se monta en un espacio de ese arbol.
+Detalles: Se usa '/' .
+**Rutas en Windows**
+Manejan un solo arbol por dispositivo pero por su sistema de archivos(NTFS) que permite la operacion de montado podemos hacer todo en un mismo arbol.
+Detalles: Se usa \ .
+Ambos contienen las entredas punto y punto punto.
+### Operaciones de directorios
+Las operaciones que se pueden realizar a lso directorios varia segun el sistema, pero para mostrar la naturaleza de las operaciones que se pueden hacer sobre ellos tenemos ejemplos sacados de Unix.- CREATE, DELETE, RENAME, LINK, UNLINK, OPENDIR, CLOSEDIR, entre otro mas.
+## Implementacion de Sistemas de archivos
+Ahora nos importa saber como almacenar los archivos y directorios en el disco, la parte del usuario ya fue comentada, todo lo visual(la interfaz), los nombres y rutas serian lo relavante para ellos, pero para la persona que implementa esos sistemas de archivos debe por como y cuanto espacio asignar a un archivo. Podemos ver al disco en partes(bloques) de cierto tamano que pueden ser asignados n cantidad de bloques por archivo, pero tambien aparecen problemas de fragmentacion(bloques dispersos de un mismo archivo) que podrian solucionar reorganizando de alguna manera los espacios de los archivos y haciendo una limpieza. 
+### Implementacion de archivos
+El aspecto clave que debemos tener en cuenta para el almacenamiento de los archivos es tener rastreado cada uno de los espacios que compone un archivo, aunmentando este enfoque podemos modelar el disco como bloques consecutivos de 0 a N-1, de tamano fijo(normalmente 512 bytes). Seguimos con el problema de almacenar esos archivos entonces podriamos implementar uno de estos metodos para hacerlo:
+#### Asignacion contigua o adyacente
+Es la idea mas sencilla de implementar porque solo debemos agarrar bloques seguidos y asignar al archivo, dandonos un rendimiento muy alto, ademas de ser muy faci ubicarlos teniendo solo la primera direccion del bloque. La desventaja de esta implementacion es que debemos saber de primera el tamano maximo del archivo y ademas produce una gran fragmentacions de los discos porque al no tener un espacio contiguo suficiente para el archivo vamos dejando pequenos huecos. 
+### Asignacion por lista enlazada
+Consiste en mantener los bloques de un archivo enlazados, nos ofrece ventajas como el uso casi completo de los bloques del disco, porque como esta enlazado podemos saltar de bloque en bloque por donde haya espacio, otra ventaja seria la facilidad en guardar esos archivos porque solo necesitariamos la primera direccion en disco del bloque. Para implementar tenemos una palabra en cada bloque que sirve como referencia al siguiente bloque, el resto del bloque es de datos, aqui entra la desventaja y sucede que dicho apuntador cuesta unos bytes, que podrian ser considerables.
+
+
