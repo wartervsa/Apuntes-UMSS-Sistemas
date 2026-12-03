@@ -65,8 +65,8 @@
             "state": {
               "type": "tasknotes-release-notes",
               "state": {},
-              "icon": "book-open",
-              "title": "What's new in TaskNotes 5.1.0"
+              "icon": "lucide-ghost",
+              "title": "tasknotes-release-notes"
             }
           },
           {
