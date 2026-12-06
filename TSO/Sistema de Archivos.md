@@ -85,5 +85,32 @@ Como tenemos un tamano fijo para cada bloque, debemos ver por otro aspecto impor
 #### Consistencia de sistemas de archivos
 Mantener la consistencia de los archivos es muy importante para no perder su informacion, pero que ocurre tras un fallo en el sistema. Puede pasar que mientras modificamos en memoria principal y luego pasamos a modificar en disco ocurra una interrupcion de algun tipo, en ese caso nuestro sistema quedaria en un estado inconsistente y es mas critico si ocurre justo con: nodos-i, bloques libres y bloques de directorios.
 Para estas situaciones el sistema ofrece un programa para identificar las inconsistencias y dar una solucion, dicho programa puede ser ejecutado en cada arranque, a voluntad o incluso ser programado. Podemos tener dos enfoques para el diagnostico.- por bloques y por archivos. Para los bloques el verificador genera dos listas, la primera es armada enumerando los bloques de un archivo a traves de su nodo-i, la segunda se arma con los bloques libres y cada vez que coincidan los numeros de los bloques en cada tabla se hace una comparación de su contador(estar presente o no) y la imagen a) presenta un estado consistente porque el bloque pertenece a una u otra tabla, por otro lado el inciso b) presenta un estado inconsistente porque hay un bloque que no se encuentra en ninguna de las 2 tablas(0 y 0), lo cual no representa un daño pero ocupa espacio, su solucion es colocarlo en los bloques libres. Otra situación inconsistente implica estar presente en ambas tablas, lo cual si es un riesgo importante que debe buscar solucion el verficador.
-![[IMG_20261206_115020.jpg]]
-Aparte de revisar si lo bloques estan o no, el verificador tambien puede realizar una comprobacion del sistema de directorios. Se hace se similar manera a la de los bloques, pero aqui en lugar de comparar bloques, lo hacemos con los archivos, se recorre todo el arbol de directorios con un contador del numero de enlaces que tiene cada archivo y despues de aquello se compara con el dato de numero de enlaces del archivo. Si el conteo es igual entonces el sistema se encuentra en un estado consistente. 
+![[Pasted image 20261206115324.png]]
+Aparte de revisar si lo bloques estan donde deben estar, el verificador tambien puede realizar una comprobacion del sistema de directorios. Se hace se similar manera a la de los bloques, pero aqui en lugar de comparar bloques, lo hacemos con los archivos, se recorre todo el arbol de directorios con un contador del numero de enlaces que tiene cada archivo y despues de aquello se compara con el dato de numero de enlaces del archivo. Si el conteo es igual entonces el sistema se encuentra en un estado consistente. 
+### Ejemplos de sistemas de archivos
+![[Pasted image 20261206142049.png]]
+Un sistema de archivos es un conjunto autonomo de informaciones que se incluye en el almacenamiento(volumen). Se puede construir el sistema de archivos en un volumen a traves de FORMAT en Windows y mkfs en Unix.
+El sistema de archivos suele constar de:
+- Informacion neta(usuario).- Archivos regulares, programas y datos, que son almacenados por el usuario. 
+- Metainformacion:
+	- Mapa de archivos, determina la estructura fisica del archivo.
+	- Atributos de los archivos.
+	- Directorio, que incluyen la informacion relativa al nombre de los archivos.
+#### Sistemas de archivos contiguos
+El sistema de archivos ISO-9660 esta pensado para dispositivos de almacenamiento de una sola escritura como CD, DVD y BD. Los archivos se van guardando de forma contigua hasta el final de la sesion, pero se pueden hacer 2 cosas.- marcar el final del volumen o finalizar la sesion. Si finalizamos los datos, marcando el final de los datos,  ya no podremos escribir mas y si finalizamos la sesion, podemos tener otras sesiones hasta cerrar el volumen. 
+![[Pasted image 20261206180320.png]]
+El tamano de cada sector es de 2Kib y el tamano de direccion de cada sector es de 32 bits. Por lo tanto tendriamos disponible un maximo teorico de 2^32 bit * 2Kib = 8Gib aproximadamente. 
+La division de sectores va asi:
+- Los primeros 16 sectores quedan libres.
+- Zona de descriptores, donde cada descriptor ocupa un sector:
+	- Primario.- Guarda los datos de la identificacion del volumen y sus contenidos, la estrctura del volumen y el sector del directorio raiz.
+	- Secundario.- opcional.
+	- Particiones.- opcional.
+	- Boot.- opcional.
+	- Finalizacion.- Solo indica donde termina la zona.
+- Tabla de caminos. - Contiene el arbol jerarquico de los directorios, menos de los archivos regulares, lo cual es un poco rendundante porque los directorios mismo contienen la informacion necesaria. Pero ofrece una velocidad considerable para buscar rutas en comparacion con ir buscando director por director.
+- Tanto directorios como archivos se guardan como extents(Sectores contiguos)
+la entrada de un directorio se ve asi:
+![[Pasted image 20261206182101.png]]
+Algo relevante seria que el tamano del fichero no puede pasar de 4Gib aproximadamente(2^32).
+### Sistemas de archivos en Windows
