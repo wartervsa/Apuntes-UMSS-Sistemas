@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Job/Observacion de habilidades y tecnologias requeridas.md",
+                "file": "TSO/Sistema de Archivos.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Observacion de habilidades y tecnologias requeridas"
+              "title": "Sistema de Archivos"
             }
           },
           {
@@ -27,16 +27,15 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "TSO/Sistema de Archivos.md",
+                "file": "TSO/Gestión de Memoria.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Sistema de Archivos"
+              "title": "Gestión de Memoria"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -228,12 +227,12 @@
       "tasknotes:Create new task": false
     }
   },
-  "active": "4733991c39da26ca",
+  "active": "915ab8eef1e623c1",
   "lastOpenFiles": [
-    "Job/Observacion de habilidades y tecnologias requeridas.md",
-    "TSO/Sistema de Archivos.md",
-    "TSO/imagenes/Screenshot_20261119_172310.png",
     "TSO/Gestión de Memoria.md",
+    "TSO/Sistema de Archivos.md",
+    "Job/Observacion de habilidades y tecnologias requeridas.md",
+    "TSO/imagenes/Screenshot_20261119_172310.png",
     "TSO/imagenes/Screenshot_20261119_172336 1.png",
     "TSO/imagenes/Screenshot_20261119_172310 1.png",
     "_mdbase/types/task.md",
