@@ -114,3 +114,32 @@ la entrada de un directorio se ve asi:
 ![[Pasted image 20261206182101.png]]
 Algo relevante seria que el tamano del fichero no puede pasar de 4Gib aproximadamente(2^32).
 ### Sistemas de archivos en Windows
+#### FAT(File Allocation Table)
+Es el sistema de archivos mas sencillo de implementar y fue emmpleado primero por DOS, despues fue adoptado por Windows y Unix. FAT en base al tamano de sus entradas se le nombra FAT#N, por ejemplo una entrada de 12 bits seria FAT12 y asi con los demas. 
+La tabla FAT reside en la parte mas superior del volumen. Se manejan 2 copias de la tabla por si una u otra es afectada, el directorio raiz debe almacenarse en una ubicacion fija para que los archivos de arranque los encuentren sin problemas.
+![[Pasted image 20261206213351.png]]
+Las funciones que tienen esas zonas son:
+- Registro de Arranque.- Contiene codigo del arranque del sistema ademas de caracteristicas fisica y logicas del sistema de archivos.
+- FAT.- Tabla de asignacion de archivos.
+- Directorio raiz.- Estructura con entradas que mantienen la informacion de todos los archivos del sistema 
+- Zona de datos.- Formada por clusteres que contienen la informacion del archivo.
+En FAT se guardan los datos en clusters, que son una unidad logica mas pequena que el sistema operativo puede asignar a un archivo. Al crear un archivo o directorio, se crea una entrada para colocar el numero del primer cluster. Para la grabacion del archivos o directorio se busca primero un cluster libre, luego se busca otro en caso de necesitar(en lo posible consecutivo). En la primera entrada del archivo se establece el nombre y luego se mira el tamano para buscar o no mas clusters, si fuera el unico necesario se coloca EOF. 
+FAT utiliza nombres de tamano fijo donde el nombre ocupa 8 bytes y la extension 3 bytes
+#### vFAT
+Simplemente se extiende la cantidad de caracteres hasta 255 en UNICODE de 16 bits.
+##### Conveciones de FAT
+Los nombres debes ser escritor con caracteres de ASCII.
+Todas las letras seran convertidas a mayusculas.
+##### Ventajas
+No se puede hace runa recuperacion de archivos en Windows NT en ninguno de los sitemas de archivos compatibles. Si tendria en FAT y reinicias el sistema en MS-DOS te permitira recuperar el archivo. FAT es conveniente para particiones o volumenes de menos de 200MB.
+##### Desventajas
+En volumenes de mas de 200MB tiene a bajar mucho su rendimiento. Otro asunto son los permisos, que no puede ser asignados facilmente a los archivos de la tabla. Las particiones FAT tienen un tamano limitado de hasta 4GB en Windows NT y 2GB en MS-DOS.
+#### HPFS(Sistema de archivos de alto rendimiento)
+Nacio por necesidad de un crecimiento en el espacio. Es como FAT pero aplica una ordenacion automatica de directorio por nombre de archivos. Ademas permite agregar un archivo de datos y atributos especiales para mayor flexibilidad con convenciones. Deja de lado los clusteres y se emplean los sectores(512 B).
+Aplica una tecnica distinta para la la organizacion de una unidad, divide en bandas de 8MB junto con un mapa de bits de 2Kb, que hacen un seguimiento de que sectores han sido asignados o no en la banda. Para determinar el espacio de un archivo, es mas eficiente porque en lugar de ir a la base(cilindro 0) solo debe buscar en el mapa de bits.
+Algo interesante que aplica es la revision, que ocurre cuando se encuentra un sector defectuoso, aquel es llevado a otro espacio y marca al defectuoso como no valido, todo esto lo hace por detras sin que se haya enterarado la aplicacion.
+#### NTFS(New Technology Fyle System)
+Basada en igual en HPFS y FAT, pero deja de lado los sectores y utilizan clusters, tambien no incluyes estructuras como las tablas FAT. Sus caracteristicas principales son:
+- Permite compresion y encriptacion.
+- Permite cambiar el tamano de las particiones sin perder la informacion.
+- 
