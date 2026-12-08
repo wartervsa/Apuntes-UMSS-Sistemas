@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "TSO/Dispositivos de Entrada-Salida.md",
+                "file": "TSO/Sistema de Archivos.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Dispositivos de Entrada-Salida"
+              "title": "Sistema de Archivos"
             }
           }
         ]
@@ -215,8 +215,9 @@
   },
   "active": "915ab8eef1e623c1",
   "lastOpenFiles": [
-    "TSO/imagenes/Pasted image 20261207094138.png",
+    "TSO/Gestión de Memoria.md",
     "TSO/Dispositivos de Entrada-Salida.md",
+    "TSO/imagenes/Pasted image 20261207094138.png",
     "TSO/imagenes/Pasted image 20261207125518.png",
     "TSO/imagenes/Pasted image 20261207114323.png",
     "TSO/Sistema de Archivos.md",
@@ -227,8 +228,6 @@
     "TSO/imagenes/Pasted image 20261207103433.png",
     "TSO/imagenes/Pasted image 20261207103125.png",
     "TSO/imagenes/Pasted image 20261207103123.png",
-    "TSO/imagenes/Pasted image 20261207102233.png",
-    "TSO/Gestión de Memoria.md",
     "TSO/Introduccion a los sistemas operativos.md",
     "Job/Observacion de habilidades y tecnologias requeridas.md",
     "_mdbase/types/task.md",

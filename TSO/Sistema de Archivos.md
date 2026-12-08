@@ -198,7 +198,7 @@ Es casi lo mismo que ext4 pero se aplica journaling, modelo de grupos con journa
 Incluye mejoras respecto a ext3:
 - Diarios con checksums.
 - Mayor capacidad.
-- Se utilizan extents en lugar de agrupaciones fisicas. Los extenst son un grupo de bloques contiguos fisicos 
+- Se utilizan extents en lugar de agrupaciones fisicas. Los extents son un grupo de bloques contiguos fisicos 
 ![[Pasted image 20261207104349.png]]
 
 ![[Pasted image 20261207104406.png]]
