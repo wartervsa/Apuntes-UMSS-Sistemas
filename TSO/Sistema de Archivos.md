@@ -123,12 +123,12 @@ Las funciones que tienen esas zonas son:
 - FAT.- Tabla de asignacion de archivos.
 - Directorio raiz.- Estructura con entradas que mantienen la informacion de todos los archivos del sistema 
 - Zona de datos.- Formada por clusteres que contienen la informacion del archivo.
-En FAT se guardan los datos en clusters, que son una unidad logica mas pequena que el sistema operativo puede asignar a un archivo. Al crear un archivo o directorio, se crea una entrada para colocar el numero del primer cluster. Para la grabacion del archivos o directorio se busca primero un cluster libre, luego se busca otro en caso de necesitar(en lo posible consecutivo). En la primera entrada del archivo se establece el nombre y luego se mira el tamano para buscar o no mas clusters, si fuera el unico necesario se coloca EOF. 
-FAT utiliza nombres de tamano fijo donde el nombre ocupa 8 bytes y la extension 3 bytes
+En FAT se guardan los datos en clusters(clusters es la unidad de espacio utilizado en Windows), que son una unidad logica mas pequena que el sistema operativo puede asignar a un archivo. Al crear un archivo o directorio, se crea una entrada para colocar el numero del primer cluster. Para la grabacion del archivos o directorio se busca primero un cluster libre, luego se busca otro en caso de necesitar(en lo posible consecutivo). En la primera entrada del archivo se establece el nombre y luego se determina el tamano para buscar o no mas clusters, si fuera el unico necesario se coloca EOF. 
+FAT utiliza nombres de tamano fijo donde el nombre ocupa 8 caracteres y la extension 3, en un punto se vuelve muy ineficiente porque debe generar una entrada mas por cuan grande es el nombre, entonces mejora con vFAT.
 #### vFAT
 Simplemente se extiende la cantidad de caracteres hasta 255 en UNICODE de 16 bits.
 ##### Conveciones de FAT
-Los nombres debes ser escritor con caracteres de ASCII.
+Los nombres debes ser escritos con caracteres de ASCII.
 Todas las letras seran convertidas a mayusculas.
 ##### Ventajas
 No se puede hace runa recuperacion de archivos en Windows NT en ninguno de los sitemas de archivos compatibles. Si tendria en FAT y reinicias el sistema en MS-DOS te permitira recuperar el archivo. FAT es conveniente para particiones o volumenes de menos de 200MB.
@@ -138,8 +138,67 @@ En volumenes de mas de 200MB tiene a bajar mucho su rendimiento. Otro asunto son
 Nacio por necesidad de un crecimiento en el espacio. Es como FAT pero aplica una ordenacion automatica de directorio por nombre de archivos. Ademas permite agregar un archivo de datos y atributos especiales para mayor flexibilidad con convenciones. Deja de lado los clusteres y se emplean los sectores(512 B).
 Aplica una tecnica distinta para la la organizacion de una unidad, divide en bandas de 8MB junto con un mapa de bits de 2Kb, que hacen un seguimiento de que sectores han sido asignados o no en la banda. Para determinar el espacio de un archivo, es mas eficiente porque en lugar de ir a la base(cilindro 0) solo debe buscar en el mapa de bits.
 Algo interesante que aplica es la revision, que ocurre cuando se encuentra un sector defectuoso, aquel es llevado a otro espacio y marca al defectuoso como no valido, todo esto lo hace por detras sin que se haya enterarado la aplicacion.
-#### NTFS(New Technology Fyle System)
-Basada en igual en HPFS y FAT, pero deja de lado los sectores y utilizan clusters, tambien no incluyes estructuras como las tablas FAT. Sus caracteristicas principales son:
+**SuperBloque** Contiene el puntero al directorio raiz.
+#### NTFS(New Technology File System)
+Basada en HPFS e influencias en HFS(de Apple), aplicando la ordanacion de HPFS y Sobre HFS por la parte grafica
+Sus caracteristicas principales son:
 - Permite compresion y encriptacion.
 - Permite cambiar el tamano de las particiones sin perder la informacion.
-- 
+- Teoricamente permite volumenes de hasta 2^64 clusters, equivalentes a 16 Tib con clusteres de 4Kib.
+- Utiliza journaling. 
+- Todos son archivos.
+MFT(Master File Table) es la tabla que describe a los archivos y los metadatos del volumen, ocupa el 12,5% del volumen. 
+A diferencia de FAT, que posiciona su tabla junto a los registros de arranque, NTFS lo posiciona de forma fija en una ubicacion desconocida.
+Emplea el concepto de extents, que es una derivacion de las bandas, para agrupar bloques contiguos asi mejorando la velocidad de recuperacion de datos.
+Utiliza mapas de bits para los bloques libres.
+Permite tamano variable de lo clusteres en base al tamano del volumen equilibrando la eficiencia del espacio frente al tamano del volumen.
+Su estructura es un arbol binario balanceado.
+##### Ventajas
+- La mejor opcion con volumenes mayores a 400MB
+- La posibilidad de recuperacion esta hecha para que el usuario no haga nada.
+##### Desventajas 
+En volumenes pequenos es un desperdicio toda la estructura que genera.
+
+![[Pasted image 20261207094138.png]]
+#### ReFS(Sistema de archivos resistente a errores)
+Utilizado para Windows server, pensado para superar la capacidad maxima de NTFS. 
+Ofrece:
+- Un tamano maximo por archivo de 2^64(16 exabytes)
+![[Pasted image 20261207094817.png]]
+### Sistemas de archivos Unix
+#### Unix System V
+- Aplica la organizacion clasica de nodos-i.
+- Las entradas de los directorios son de tamano fijo(hasta 14 caracteres)
+- Agrupaciones de 3 o 4 bytes.
+- Estructura lineal.- boot -> superbloque -> mapas de bits -> nodos-i -> agrupaciones.
+- La asignacion de nodos-i y agrupaciones es totalmente libre, lo que produce un rendimiento reducido(2%-5%) porque el cabezal tiene que hacer mas recorrido.
+![[Pasted image 20261207100844.png]]
+#### Berkley FFS
+Es la version mejorada de System V, sigue aplicando nodos-i y agrupaciones/bloques.
+Caracteristicas destacables:
+- Modelo de grupos, aplica algo similar a las bandas de HPFS, agrupando nodos-i, mapas de bits y una copia del superbloque, que es un poco redundante pero sirve para mejorar posibles fallos. 
+- Agrupacions de 4Kib u 8Kib.
+- Se agrupa los recursos por proximidad, se intenta acomodar lo mas cerca posible los nodos-i y las agrupaciones para mejorar el rendimiento.
+- Cache. Utiliza delayed-write para los datos(consiste en manejar los cambios en cache y luego volvar en disco) y write-throught(consiste en escribir inmediatamente en disco los metadatos).
+- Nombre de caracteres hasta 255.
+![[Pasted image 20261207102233.png]]
+#### ext
+Hecho especificamente para Linux.
+![[Pasted image 20261207103125.png]]
+#### ext2
+Muy similar a FFS, lo mas destacable:
+- Agrupaciones de 1Kib a 8Kib.
+- Uso de cache agresiva, con write-delayed y metadatos.
+![[Pasted image 20261207103433.png]]
+#### ext3
+Es casi lo mismo que ext4 pero se aplica journaling, modelo de grupos con journaling que permite 3 tipos de funcionamiento.- Journal, Ordered y Writeback.
+![[Pasted image 20261207103831.png]]
+![[Pasted image 20261207103846.png]]
+#### ext4
+Incluye mejoras respecto a ext3:
+- Diarios con checksums.
+- Mayor capacidad.
+- Se utilizan extents en lugar de agrupaciones fisicas. Los extenst son un grupo de bloques contiguos fisicos 
+![[Pasted image 20261207104349.png]]
+
+![[Pasted image 20261207104406.png]]
